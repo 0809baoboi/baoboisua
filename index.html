@@ -44,21 +44,9 @@
       border: 1px solid var(--border);
     }
 
-    .header {
-      text-align: center;
-    }
-
-    .header h1 {
-      margin: 4px 0 6px;
-      font-size: 1.5rem;
-      color: var(--pink);
-    }
-
-    .header p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .header { text-align: center; }
+    .header h1 { margin: 4px 0 6px; font-size: 1.5rem; color: var(--pink); }
+    .header p { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
     .date-bar {
       display: flex;
@@ -104,15 +92,8 @@
       border: 1px solid transparent;
     }
 
-    .kid-card.bao {
-      background: #f4f9ff;
-      border-color: #dbeafe;
-    }
-
-    .kid-card.boi {
-      background: #fff6f9;
-      border-color: #fce7f3;
-    }
+    .kid-card.bao { background: #f4f9ff; border-color: #dbeafe; }
+    .kid-card.boi { background: #fff6f9; border-color: #fce7f3; }
 
     .kid-title {
       font-weight: 700;
@@ -126,17 +107,8 @@
     .kid-card.bao .kid-title { color: #1d4ed8; }
     .kid-card.boi .kid-title { color: #be185d; }
 
-    .ml-total {
-      font-size: 1.65rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .ml-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .ml-total { font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+    .ml-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
 
     .last-feed {
       margin-top: 10px;
@@ -146,12 +118,7 @@
       color: var(--text);
     }
 
-    .form-title {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .form-title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 700; color: var(--text); }
 
     .kid-selector {
       display: grid;
@@ -160,9 +127,7 @@
       margin-bottom: 12px;
     }
 
-    .kid-radio {
-      display: none;
-    }
+    .kid-radio { display: none; }
 
     .kid-label {
       text-align: center;
@@ -189,12 +154,7 @@
       color: #be185d;
     }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
     .preset-btn {
       flex: 1 1 28%;
@@ -208,18 +168,9 @@
       cursor: pointer;
     }
 
-    .preset-btn:active, .preset-btn.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-    }
+    .preset-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
     .field label {
       display: block;
@@ -239,23 +190,9 @@
       color: var(--text);
     }
 
-    .time-24-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .time-24-wrap select {
-      text-align: center;
-      font-weight: 700;
-      padding: 10px 6px;
-    }
-
-    .time-colon {
-      font-weight: 800;
-      color: var(--pink);
-      font-size: 1.1rem;
-    }
+    .time-24-wrap { display: flex; align-items: center; gap: 6px; }
+    .time-24-wrap select { text-align: center; font-weight: 700; padding: 10px 6px; }
+    .time-colon { font-weight: 800; color: var(--pink); font-size: 1.1rem; }
 
     .submit-btn {
       width: 100%;
@@ -271,25 +208,10 @@
       box-shadow: 0 6px 16px rgba(244, 93, 140, 0.25);
     }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg { margin-top: 8px; text-align: center; font-size: 0.88rem; font-weight: 600; min-height: 20px; }
 
-    .status-msg {
-      margin-top: 8px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 20px;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 
     .filter-btn {
       padding: 6px 14px;
@@ -301,17 +223,9 @@
       cursor: pointer;
     }
 
-    .filter-btn.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: var(--pink);
-    }
+    .filter-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
 
-    .log-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .log-list { display: flex; flex-direction: column; gap: 10px; }
 
     .log-item {
       display: flex;
@@ -324,45 +238,16 @@
       border: 1px solid var(--border);
     }
 
-    .log-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .log-left { display: flex; flex-direction: column; gap: 3px; }
+    .log-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .log-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .badge.bao { background: var(--blue-soft); color: #1d4ed8; }
     .badge.boi { background: var(--pink-soft); color: #be185d; }
 
-    .log-ml {
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
-    }
-
-    .log-time {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .log-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .log-ml { font-weight: 800; font-size: 1rem; color: var(--text); }
+    .log-time { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .log-meta { font-size: 0.82rem; color: var(--muted); }
 
     .del-btn {
       border: 1px solid #fecdd3;
@@ -376,48 +261,14 @@
       flex-shrink: 0;
     }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px 10px;
-      font-size: 0.9rem;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 20px 10px; font-size: 0.9rem; }
 
-    .growth-latest-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .growth-box {
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff9fb;
-    }
-
-    .growth-box.bao {
-      background: #f4f9ff;
-      border-color: #dbeafe;
-    }
-
-    .growth-box.boi {
-      background: #fff6f9;
-      border-color: #fce7f3;
-    }
-
-    .growth-stat {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .growth-date {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .growth-latest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .growth-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: #fff9fb; }
+    .growth-box.bao { background: #f4f9ff; border-color: #dbeafe; }
+    .growth-box.boi { background: #fff6f9; border-color: #fce7f3; }
+    .growth-stat { font-size: 1rem; font-weight: 800; margin-top: 4px; }
+    .growth-date { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .growth-age {
       margin-top: 6px;
@@ -438,9 +289,10 @@
       color: var(--text);
     }
 
-    .growth-block-title {
-      font-weight: 700;
-      margin-bottom: 2px;
+    .growth-block-title { font-weight: 700; margin-bottom: 2px; }
+
+    @media (max-width: 560px) {
+      .summary-grid, .growth-latest-grid, .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -559,7 +411,6 @@
       </div>
     </div>
 
-    <!-- MỤC THEO DÕI CHIỀU CAO & CÂN NẶNG Ở DƯỚI CÙNG -->
     <div class="card" id="growthSection">
       <h2 class="form-title">📏 Chiều cao, Cân nặng & Tuổi của hai bé</h2>
 
@@ -648,37 +499,12 @@
     const statusMsg = document.getElementById('statusMsg');
     const growthStatusMsg = document.getElementById('growthStatusMsg');
 
-    for (let h = 0; h < 24; h++) {
-      const val = String(h).padStart(2, '0');
-      const opt = document.createElement('option');
-      opt.value = val;
-      opt.textContent = `${val} giờ`;
-      hourSelect.appendChild(opt);
-    }
-
-    for (let m = 0; m < 60; m++) {
-      const val = String(m).padStart(2, '0');
-      const opt = document.createElement('option');
-      opt.value = val;
-      opt.textContent = `${val} phút`;
-      minuteSelect.appendChild(opt);
-    }
-
     function getTodayStr() {
       const d = new Date();
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    // Chuyển YYYY-MM-DD sang DD/MM/YYYY cho toàn bộ hiển thị phần chiều cao & cân nặng
-    function formatDateDMY(dateStr) {
-      if (!dateStr) return '';
-      const parts = String(dateStr).split('-');
-      if (parts.length !== 3) return dateStr;
-      const [y, m, d] = parts;
-      return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+      return `${y}-${m}-${day}`; }  function formatDateDMY(dateStr) { if (!dateStr) return ''; const parts = String(dateStr).slice(0, 10).split('-'); if (parts.length !== 3) return String(dateStr); const [y, m, d] = parts; return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
     }
 
     function setNowTime() {
@@ -687,12 +513,23 @@
       minuteSelect.value = String(d.getMinutes()).padStart(2, '0');
     }
 
+    // Khởi tạo dropdown giờ/phút 24h và ngày mặc định an toàn
+    for (let h = 0; h < 24; h++) {
+      const val = String(h).padStart(2, '0');
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${val} giờ`; hourSelect.appendChild(opt); }  for (let m = 0; m < 60; m++) { const val = String(m).padStart(2, '0'); const opt = document.createElement('option'); opt.value = val; opt.textContent = `${val} phút`;
+      minuteSelect.appendChild(opt);
+    }
+
     viewDateInput.value = getTodayStr();
     growthDateInput.value = getTodayStr();
     setNowTime();
 
-    const savedPwd = localStorage.getItem('baoboi_milk_pwd');
-    if (savedPwd) passwordInput.value = savedPwd;
+    try {
+      const savedPwd = localStorage.getItem('baoboi_milk_pwd');
+      if (savedPwd) passwordInput.value = savedPwd;
+    } catch (_) {}
 
     document.querySelectorAll('.preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -721,12 +558,8 @@
     });
 
     document.getElementById('prevDayBtn').addEventListener('click', () => {
-      const cur = new Date(viewDateInput.value + 'T00:00:00');
-      cur.setDate(cur.getDate() - 1);
-      const y = cur.getFullYear();
-      const m = String(cur.getMonth() + 1).padStart(2, '0');
-      const d = String(cur.getDate()).padStart(2, '0');
-      viewDateInput.value = `${y}-${m}-${d}`;
+      const base = viewDateInput.value || getTodayStr();
+      const cur = new Date(`${base}T00:00:00`); cur.setDate(cur.getDate() - 1); const y = cur.getFullYear(); const m = String(cur.getMonth() + 1).padStart(2, '0'); const d = String(cur.getDate()).padStart(2, '0'); viewDateInput.value = `${y}-${m}-${d}`;
       renderAll();
     });
 
@@ -736,34 +569,32 @@
       renderAll();
     });
 
-    viewDateInput.addEventListener('change', renderAll);
+    viewDateInput.addEventListener('change', () => {
+      if (!viewDateInput.value) viewDateInput.value = getTodayStr();
+      renderAll();
+    });
+
     document.getElementById('refreshBtn').addEventListener('click', () => {
       loadRecords();
       loadGrowth();
     });
 
     function calcElapsedText(dateStr, timeStr) {
-      const target = new Date(`${dateStr}T${timeStr}:00`);
+      const cleanTime = /^\d{2}:\d{2}$/.test(String(timeStr || '')) ? timeStr : '00:00';
+      const target = new Date(`${dateStr}T${cleanTime}:00`);
       const diffMs = Date.now() - target.getTime();
-      if (isNaN(diffMs) || diffMs < 0) return `Lúc ${timeStr}`;
-      const mins = Math.floor(diffMs / 60000);
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (h === 0) return `Cữ gần nhất: ${timeStr} (${m} phút trước)`;
-      return `Cữ gần nhất: ${timeStr} (${h}g ${m}p trước)`;
+      if (isNaN(diffMs) || diffMs < 0) return `Lúc ${cleanTime}`; const mins = Math.floor(diffMs / 60000); const h = Math.floor(mins / 60); const m = mins \% 60; if (h === 0) return `Cữ gần nhất: ${cleanTime} (${m} phút trước)`; return `Cữ gần nhất: ${cleanTime} (${h}g${m}p trước)`;
     }
 
     function updateKidSummary(kidKey, recordsOfDay) {
       const list = recordsOfDay.filter((r) => r.kid === kidKey);
-      const total = list.reduce((sum, r) => sum + r.amount, 0);
-      const bm = list.filter((r) => r.milkType === 'Sữa mẹ').reduce((s, r) => s + r.amount, 0);
+      const total = list.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+      const bm = list.filter((r) => r.milkType === 'Sữa mẹ').reduce((s, r) => s + (Number(r.amount) || 0), 0);
       const fm = total - bm;
 
       document.getElementById(`${kidKey}Count`).textContent = `${list.length} cữ`;
       document.getElementById(`${kidKey}Total`).textContent = `${total} ml`;
-      document.getElementById(`${kidKey}Breakdown`).textContent = `Sữa mẹ: ${bm} • Công thức: ${fm}`;
-
-      const lastEl = document.getElementById(`${kidKey}Last`);
+      document.getElementById(`${kidKey}Breakdown`).textContent = `Sữa mẹ: ${bm} • Công thức: ${fm}`;  const lastEl = document.getElementById(`${kidKey}Last`);
       if (list.length === 0) {
         lastEl.textContent = 'Chưa có cữ nào';
       } else {
@@ -773,9 +604,9 @@
     }
 
     function renderLogs() {
-      const selectedDate = viewDateInput.value;
+      const selectedDate = viewDateInput.value || getTodayStr();
       const listEl = document.getElementById('logList');
-      let dayRecords = allRecords.filter((r) => r.date === selectedDate);
+      let dayRecords = allRecords.filter((r) => String(r.date).slice(0, 10) === selectedDate);
       if (currentFilter !== 'all') {
         dayRecords = dayRecords.filter((r) => r.kid === currentFilter);
       }
@@ -796,9 +627,9 @@
             <div class="log-top">
               <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
               <span class="log-ml">${item.amount} ml</span>
-              <span class="log-time">• ${item.time}</span>
+              <span class="log-time">• ${item.time || '00:00'}</span>
             </div>
-            <div class="log-meta">${item.milkType}${item.note ? ' — ' + item.note : ''}</div>
+            <div class="log-meta">${item.milkType \vert{}\vert{} 'Sữa công thức'}${item.note ? ' — ' + item.note : ''}</div>
           </div>
           <button type="button" class="del-btn">Xóa</button>
         `;
@@ -811,26 +642,18 @@
     function formatGrowthText(item) {
       const parts = [];
       if (item.weightKg) parts.push(`⚖️ ${item.weightKg} kg`);
-      if (item.heightCm) parts.push(`📏 ${item.heightCm} cm`);
-      return parts.join(' • ') || 'Chưa có số đo';
-    }
-
-    function formatSigned(val, unit, decimals = 2) {
-      const num = Number(val);
-      const sign = num > 0 ? '+' : '';
-      return `${sign}${num.toFixed(decimals)} ${unit}`;
+      if (item.heightCm) parts.push(`📏 ${item.heightCm} cm`); return parts.join(' • ') \vert{}\vert{} 'Chưa có số đo'; }  function formatSigned(val, unit, decimals = 2) { const num = Number(val) \vert{}\vert{} 0; const sign = num > 0 ? '+' : ''; return `${sign}${num.toFixed(decimals)}${unit}`;
     }
 
     function diffDaysBetween(fromDateStr, toDateStr) {
-      const d1 = new Date(`${fromDateStr}T00:00:00`);
-      const d2 = new Date(`${toDateStr}T00:00:00`);
+      const d1 = new Date(`${String(fromDateStr).slice(0, 10)}T00:00:00`); const d2 = new Date(`${String(toDateStr).slice(0, 10)}T00:00:00`);
+      if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 1;
       return Math.max(1, Math.round((d2 - d1) / 86400000));
     }
 
     function calcBabyAge(birthDateStr, targetDateStr = getTodayStr()) {
       if (!birthDateStr) return null;
-      const birth = new Date(`${birthDateStr}T00:00:00`);
-      const target = new Date(`${targetDateStr}T00:00:00`);
+      const birth = new Date(`${String(birthDateStr).slice(0, 10)}T00:00:00`); const target = new Date(`${String(targetDateStr).slice(0, 10)}T00:00:00`);
       if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
 
       const diffDays = Math.max(0, Math.floor((target - birth) / 86400000));
@@ -852,17 +675,8 @@
       }
 
       const ageParts = [];
-      if (years > 0) ageParts.push(`${years} tuổi`);
-      if (months > 0) ageParts.push(`${months} tháng`);
-      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ngày`);
-
-      return {
-        birthDate: birthDateStr,
-        birthDateDMY: formatDateDMY(birthDateStr),
-        totalDays: diffDays,
-        totalWeeks,
-        remDays,
-        weeksText: remDays > 0 ? `${totalWeeks} tuần ${remDays} ngày` : `${totalWeeks} tuần`,
+      if (years > 0) ageParts.push(`${years} tuổi`); if (months > 0) ageParts.push(`${months} tháng`);
+      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ngày`);  return { birthDate: birthDateStr, birthDateDMY: formatDateDMY(birthDateStr), totalDays: diffDays, totalWeeks, remDays, weeksText: remDays > 0 ? `${totalWeeks} tuần ${remDays} ngày` : `${totalWeeks} tuần`,
         ageText: ageParts.join(' ')
       };
     }
@@ -872,70 +686,31 @@
       const perWeek = perDay * 7;
       const perMonth = perDay * 30.44;
       const parts = [
-        `${formatSigned(perDay, unit + '/ngày', decimals + 1)}`,
-        `${formatSigned(perWeek, unit + '/tuần', decimals)}`
+        `${formatSigned(perDay, unit + '/ngày', decimals + 1)}`, `${formatSigned(perWeek, unit + '/tuần', decimals)}`
       ];
       if (includeMonth) {
-        parts.push(`${formatSigned(perMonth, unit + '/tháng', decimals)}`);
-      }
-      return `<b>${formatSigned(diffVal, unit, decimals)}</b> (${parts.join(' • ')})`;
-    }
+        parts.push(`${formatSigned(perMonth, unit + '/tháng', decimals)}`); } return `<b>${formatSigned(diffVal, unit, decimals)}</b> (${parts.join(' • ')})`; }  function calcGrowthStats(kidRecordsDesc) { if (!kidRecordsDesc \vert{}\vert{} kidRecordsDesc.length === 0) { return { latestText: 'Chưa có số đo', dateText: '', ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi', fromBirthHtml: '<div class="growth-block-title">1. Từ lúc sinh:</div>Chưa có dữ liệu', fromPrevHtml: '<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>Chưa có dữ liệu' }; }  const sortedAsc = [...kidRecordsDesc].sort((a, b) => String(a.date).localeCompare(String(b.date))); const birthRec = sortedAsc[0]; const latest = kidRecordsDesc[0]; const ageInfo = calcBabyAge(birthRec.date, getTodayStr());  const ageHtml = ageInfo ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDateDMY}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>` : '';  const latestText = formatGrowthText(latest); const dateText = `Đo mới nhất: ${formatDateDMY(latest.date)}`;
 
-    function calcGrowthStats(kidRecordsDesc) {
-      if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
-        return {
-          latestText: 'Chưa có số đo',
-          dateText: '',
-          ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi',
-          fromBirthHtml: '<div class="growth-block-title">1. Từ lúc sinh:</div>Chưa có dữ liệu',
-          fromPrevHtml: '<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>Chưa có dữ liệu'
-        };
-      }
-
-      const sortedAsc = [...kidRecordsDesc].sort((a, b) => a.date.localeCompare(b.date));
-      const birthRec = sortedAsc[0];
-      const latest = kidRecordsDesc[0];
-      const ageInfo = calcBabyAge(birthRec.date, getTodayStr());
-
-      const ageHtml = ageInfo
-        ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDateDMY}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
-        : '';
-
-      const latestText = formatGrowthText(latest);
-      const dateText = `Đo mới nhất: ${formatDateDMY(latest.date)}`;
-
-      // 1. Từ lúc sinh: giữ đủ ngày, tuần, tháng
-      const firstWeightRec = sortedAsc.find((r) => r.weightKg && r.weightKg > 0);
-      const firstHeightRec = sortedAsc.find((r) => r.heightCm && r.heightCm > 0);
+      const firstWeightRec = sortedAsc.find((r) => r.weightKg && Number(r.weightKg) > 0);
+      const firstHeightRec = sortedAsc.find((r) => r.heightCm && Number(r.heightCm) > 0);
       const birthLines = [];
 
       if (latest.weightKg && firstWeightRec) {
-        const diffW = latest.weightKg - firstWeightRec.weightKg;
+        const diffW = Number(latest.weightKg) - Number(firstWeightRec.weightKg);
         const daysW = diffDaysBetween(firstWeightRec.date, latest.date);
         birthLines.push(`⚖️ Cân nặng (${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, true)}`);
       }
       if (latest.heightCm && firstHeightRec) {
-        const diffH = latest.heightCm - firstHeightRec.heightCm;
+        const diffH = Number(latest.heightCm) - Number(firstHeightRec.heightCm);
         const daysH = diffDaysBetween(firstHeightRec.date, latest.date);
         birthLines.push(`📏 Chiều cao (${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, true)}`);
       }
 
       const fromBirthHtml =
-        `<div class="growth-block-title">1. Từ lúc sinh (${formatDateDMY(birthRec.date)} → ${formatDateDMY(latest.date)}):</div>` +
-        (birthLines.length ? birthLines.join('<br>') : 'Chưa có đủ số đo để tính');
-
-      // 2. Từ lần nhập gần nhất: bỏ tính theo tháng, chỉ giữ ngày & tuần
-      const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && r.weightKg > 0);
-      const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && r.heightCm > 0);
-      const prevLines = [];
-
-      if (latest.weightKg && prevWeightRec) {
-        const diffW = latest.weightKg - prevWeightRec.weightKg;
-        const daysW = diffDaysBetween(prevWeightRec.date, latest.date);
-        prevLines.push(`⚖️ Cân nặng (${formatDateDMY(prevWeightRec.date)}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, false)}`);
+        `<div class="growth-block-title">1. Từ lúc sinh (${formatDateDMY(birthRec.date)} → ${formatDateDMY(latest.date)}):</div>` + (birthLines.length ? birthLines.join('<br>') : 'Chưa có đủ số đo để tính');  const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && Number(r.weightKg) > 0); const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && Number(r.heightCm) > 0); const prevLines = [];  if (latest.weightKg && prevWeightRec) { const diffW = Number(latest.weightKg) - Number(prevWeightRec.weightKg); const daysW = diffDaysBetween(prevWeightRec.date, latest.date); prevLines.push(`⚖️ Cân nặng (${formatDateDMY(prevWeightRec.date)}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, false)}`);
       }
       if (latest.heightCm && prevHeightRec) {
-        const diffH = latest.heightCm - prevHeightRec.heightCm;
+        const diffH = Number(latest.heightCm) - Number(prevHeightRec.heightCm);
         const daysH = diffDaysBetween(prevHeightRec.date, latest.date);
         prevLines.push(`📏 Chiều cao (${formatDateDMY(prevHeightRec.date)}, ${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, false)}`);
       }
@@ -944,13 +719,7 @@
         `<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>` +
         (prevLines.length ? prevLines.join('<br>') : 'Cần ít nhất 2 lần đo để tính từ lần trước');
 
-      return {
-        latestText,
-        dateText,
-        ageHtml,
-        fromBirthHtml,
-        fromPrevHtml
-      };
+      return { latestText, dateText, ageHtml, fromBirthHtml, fromPrevHtml };
     }
 
     function renderGrowth() {
@@ -997,70 +766,3 @@
             </div>
             ${item.note ? `<div class="log-meta">${item.note}</div>` : ''}
           </div>
-          <button type="button" class="del-btn">Xóa</button>
-        `;
-
-        div.querySelector('.del-btn').addEventListener('click', () => deleteGrowth(item.id));
-        listEl.appendChild(div);
-      });
-    }
-
-    function renderAll() {
-      const selectedDate = viewDateInput.value;
-      const dayRecords = allRecords.filter((r) => r.date === selectedDate);
-      updateKidSummary('bao', dayRecords);
-      updateKidSummary('boi', dayRecords);
-      renderLogs();
-    }
-
-    async function loadRecords() {
-      try {
-        const res = await fetch('/api/milk');
-        if (!res.ok) throw new Error();
-        allRecords = await res.json();
-        renderAll();
-      } catch (err) {
-        document.getElementById('logList').innerHTML = '<div class="empty">Không tải được dữ liệu, bấm Làm mới để thử lại.</div>';
-      }
-    }
-
-    async function loadGrowth() {
-      try {
-        const res = await fetch('/api/growth');
-        if (!res.ok) throw new Error();
-        allGrowth = await res.json();
-        renderGrowth();
-      } catch (err) {
-        document.getElementById('growthList').innerHTML = '<div class="empty">Không tải được lịch sử chiều cao, cân nặng.</div>';
-      }
-    }
-
-    document.getElementById('milkForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById('submitBtn');
-      const kid = document.querySelector('input[name="kid"]:checked').value;
-      const amount = Number(amountInput.value);
-      const time = `${hourSelect.value}:${minuteSelect.value}`;
-      const milkType = document.getElementById('typeInput').value;
-      const note = document.getElementById('noteInput').value;
-      const password = passwordInput.value;
-      const date = viewDateInput.value || getTodayStr();
-
-      submitBtn.disabled = true;
-      statusMsg.style.color = '#6b7280';
-      statusMsg.textContent = '⏳ Đang lưu cữ sữa...';
-
-      try {
-        const res = await fetch('/api/milk', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kid, amount, milkType, date, time, note, password })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          statusMsg.style.color = '#e11d48';
-          statusMsg.textContent = '❌ ' + (data.error || 'Lưu thất bại');
-          return;
-        }
-
-        localStorage.setItem('baoboi
