@@ -429,13 +429,18 @@
       line-height: 1.4;
     }
 
-    .growth-pace {
+    .growth-section-block {
       margin-top: 8px;
       padding-top: 8px;
       border-top: 1px dashed rgba(0, 0, 0, 0.08);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       line-height: 1.45;
       color: var(--text);
+    }
+
+    .growth-block-title {
+      font-weight: 700;
+      margin-bottom: 2px;
     }
   </style>
 </head>
@@ -564,14 +569,16 @@
           <div class="growth-stat" id="baoGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="baoGrowthDate"></div>
           <div class="growth-age" id="baoGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
-          <div class="growth-pace" id="baoGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
+          <div class="growth-section-block" id="baoFromBirth"></div>
+          <div class="growth-section-block" id="baoFromPrev"></div>
         </div>
         <div class="growth-box boi">
           <div style="font-weight:700; color:#be185d;">👧 Bé Bối (mới nhất)</div>
           <div class="growth-stat" id="boiGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="boiGrowthDate"></div>
           <div class="growth-age" id="boiGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
-          <div class="growth-pace" id="boiGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
+          <div class="growth-section-block" id="boiFromBirth"></div>
+          <div class="growth-section-block" id="boiFromPrev"></div>
         </div>
       </div>
 
@@ -805,6 +812,12 @@
       return `${sign}${num.toFixed(decimals)} ${unit}`;
     }
 
+    function diffDaysBetween(fromDateStr, toDateStr) {
+      const d1 = new Date(`${fromDateStr}T00:00:00`);
+      const d2 = new Date(`${toDateStr}T00:00:00`);
+      return Math.max(1, Math.round((d2 - d1) / 86400000));
+    }
+
     // Hàm tính ngày, tuần và tuổi của bé từ ngày nhập đầu tiên (ngày sinh)
     function calcBabyAge(birthDateStr, targetDateStr = getTodayStr()) {
       if (!birthDateStr) return null;
@@ -845,71 +858,83 @@
       };
     }
 
-    // Hàm tính mức tăng từ lần nhập trước đó đến lần mới nhất, kèm tăng/tuần, tăng/tháng và tổng tăng
+    function formatMetricRates(diffVal, days, unit, decimals) {
+      const perDay = diffVal / days;
+      const perWeek = perDay * 7;
+      const perMonth = perDay * 30.44;
+      return `<b>${formatSigned(diffVal, unit, decimals)}</b> (${formatSigned(perDay, unit + '/ngày', decimals + 1)} • ${formatSigned(perWeek, unit + '/tuần', decimals)} • ${formatSigned(perMonth, unit + '/tháng', decimals)})`;
+    }
+
+    // Tách riêng 2 mục: Hàng trên tính từ lúc sinh, Hàng dưới tính từ lần nhập gần nhất (theo ngày, tuần, tháng)
     function calcGrowthStats(kidRecordsDesc) {
       if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
         return {
           latestText: 'Chưa có số đo',
           dateText: '',
           ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi',
-          paceHtml: 'Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng'
+          fromBirthHtml: '<div class="growth-block-title">1. Từ lúc sinh:</div>Chưa có dữ liệu',
+          fromPrevHtml: '<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>Chưa có dữ liệu'
         };
       }
 
-      // Ngày nhập đầu tiên là ngày sinh của bé
       const sortedAsc = [...kidRecordsDesc].sort((a, b) => a.date.localeCompare(b.date));
-      const birthDate = sortedAsc[0].date;
-      const ageInfo = calcBabyAge(birthDate, getTodayStr());
+      const birthRec = sortedAsc[0];
+      const latest = kidRecordsDesc[0];
+      const ageInfo = calcBabyAge(birthRec.date, getTodayStr());
+
       const ageHtml = ageInfo
         ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDate}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
         : '';
 
-      const latest = kidRecordsDesc[0];
       const latestText = formatGrowthText(latest);
       const dateText = `Đo mới nhất: ${latest.date}`;
 
-      if (kidRecordsDesc.length < 2) {
-        return {
-          latestText,
-          dateText,
-          ageHtml,
-          paceHtml: 'Đã có 1 lần đo — nhập thêm lần đo tiếp theo để tính mức tăng từ lần trước, mỗi tuần & mỗi tháng.'
-        };
+      // 1. Mục hàng trên: Tính từ lúc sinh (lần đo đầu tiên có số đo) tới lần đo mới nhất
+      const firstWeightRec = sortedAsc.find((r) => r.weightKg && r.weightKg > 0);
+      const firstHeightRec = sortedAsc.find((r) => r.heightCm && r.heightCm > 0);
+      const birthLines = [];
+
+      if (latest.weightKg && firstWeightRec) {
+        const diffW = latest.weightKg - firstWeightRec.weightKg;
+        const daysW = diffDaysBetween(firstWeightRec.date, latest.date);
+        birthLines.push(`⚖️ Cân nặng (${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2)}`);
+      }
+      if (latest.heightCm && firstHeightRec) {
+        const diffH = latest.heightCm - firstHeightRec.heightCm;
+        const daysH = diffDaysBetween(firstHeightRec.date, latest.date);
+        birthLines.push(`📏 Chiều cao (${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1)}`);
       }
 
+      const fromBirthHtml =
+        `<div class="growth-block-title">1. Từ lúc sinh (${birthRec.date} → ${latest.date}):</div>` +
+        (birthLines.length ? birthLines.join('<br>') : 'Chưa có đủ số đo để tính');
+
+      // 2. Mục hàng dưới: Tính từ lần nhập ngay trước lần mới nhất
       const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && r.weightKg > 0);
       const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && r.heightCm > 0);
-      const firstRec = sortedAsc[0];
-
-      const lines = [];
+      const prevLines = [];
 
       if (latest.weightKg && prevWeightRec) {
         const diffW = latest.weightKg - prevWeightRec.weightKg;
-        const daysW = Math.max(1, Math.round((new Date(latest.date + 'T00:00:00') - new Date(prevWeightRec.date + 'T00:00:00')) / 86400000));
-        const perWeekW = (diffW / daysW) * 7;
-        const perMonthW = (diffW / daysW) * 30.44;
-        const totalDiffW = firstRec.weightKg ? latest.weightKg - firstRec.weightKg : diffW;
-        lines.push(
-          `⚖️ Từ lần trước (${prevWeightRec.date} → ${latest.date}, ${daysW} ngày): <b>${formatSigned(diffW, 'kg', 2)}</b> • <b>${formatSigned(perWeekW, 'kg/tuần', 2)}</b> • <b>${formatSigned(perMonthW, 'kg/tháng', 2)}</b> (tổng ${formatSigned(totalDiffW, 'kg', 2)})`
-        );
+        const daysW = diffDaysBetween(prevWeightRec.date, latest.date);
+        prevLines.push(`⚖️ Cân nặng (${prevWeightRec.date}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2)}`);
       }
-
       if (latest.heightCm && prevHeightRec) {
         const diffH = latest.heightCm - prevHeightRec.heightCm;
-        const daysH = Math.max(1, Math.round((new Date(latest.date + 'T00:00:00') - new Date(prevHeightRec.date + 'T00:00:00')) / 86400000));
-        const perWeekH = (diffH / daysH) * 7;
-        const perMonthH = (diffH / daysH) * 30.44;
-        const totalDiffH = firstRec.heightCm ? latest.heightCm - firstRec.heightCm : diffH;
-        lines.push(
-          `📏 Từ lần trước (${prevHeightRec.date} → ${latest.date}, ${daysH} ngày): <b>${formatSigned(diffH, 'cm', 1)}</b> • <b>${formatSigned(perWeekH, 'cm/tuần', 1)}</b> • <b>${formatSigned(perMonthH, 'cm/tháng', 1)}</b> (tổng ${formatSigned(totalDiffH, 'cm', 1)})`
-        );
+        const daysH = diffDaysBetween(prevHeightRec.date, latest.date);
+        prevLines.push(`📏 Chiều cao (${prevHeightRec.date}, ${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1)}`);
       }
+
+      const fromPrevHtml =
+        `<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>` +
+        (prevLines.length ? prevLines.join('<br>') : 'Cần ít nhất 2 lần đo để tính từ lần trước');
 
       return {
         latestText,
         dateText,
         ageHtml,
-        paceHtml: lines.length ? lines.join('<br>') : 'Chưa đủ dữ liệu để tính chênh lệch.'
+        fromBirthHtml,
+        fromPrevHtml
       };
     }
 
@@ -921,13 +946,15 @@
       document.getElementById('baoGrowthLatest').textContent = baoStats.latestText;
       document.getElementById('baoGrowthDate').textContent = baoStats.dateText;
       document.getElementById('baoGrowthAge').innerHTML = baoStats.ageHtml;
-      document.getElementById('baoGrowthPace').innerHTML = baoStats.paceHtml;
+      document.getElementById('baoFromBirth').innerHTML = baoStats.fromBirthHtml;
+      document.getElementById('baoFromPrev').innerHTML = baoStats.fromPrevHtml;
 
       const boiStats = calcGrowthStats(boiList);
       document.getElementById('boiGrowthLatest').textContent = boiStats.latestText;
       document.getElementById('boiGrowthDate').textContent = boiStats.dateText;
       document.getElementById('boiGrowthAge').innerHTML = boiStats.ageHtml;
-      document.getElementById('boiGrowthPace').innerHTML = boiStats.paceHtml;
+      document.getElementById('boiFromBirth').innerHTML = boiStats.fromBirthHtml;
+      document.getElementById('boiFromPrev').innerHTML = boiStats.fromPrevHtml;
 
       const listEl = document.getElementById('growthList');
       let list = [...allGrowth];
