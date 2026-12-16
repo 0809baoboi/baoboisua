@@ -237,6 +237,24 @@
       color: var(--text);
     }
 
+    .time-24-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-24-wrap select {
+      text-align: center;
+      font-weight: 700;
+      padding: 10px 6px;
+    }
+
+    .time-colon {
+      font-weight: 800;
+      color: var(--pink);
+      font-size: 1.1rem;
+    }
+
     .submit-btn {
       width: 100%;
       margin-top: 8px;
@@ -428,8 +446,12 @@
             <input type="number" id="amountInput" min="5" max="1000" step="5" placeholder="VD: 120" required />
           </div>
           <div class="field">
-            <label for="timeInput">Giờ uống</label>
-            <input type="time" id="timeInput" required />
+            <label for="hourSelect">Giờ uống (24h)</label>
+            <div class="time-24-wrap">
+              <select id="hourSelect" aria-label="Giờ"></select>
+              <span class="time-colon">:</span>
+              <select id="minuteSelect" aria-label="Phút"></select>
+            </div>
           </div>
         </div>
 
@@ -480,10 +502,27 @@
     let currentFilter = 'all';
 
     const viewDateInput = document.getElementById('viewDateInput');
-    const timeInput = document.getElementById('timeInput');
+    const hourSelect = document.getElementById('hourSelect');
+    const minuteSelect = document.getElementById('minuteSelect');
     const amountInput = document.getElementById('amountInput');
     const passwordInput = document.getElementById('passwordInput');
     const statusMsg = document.getElementById('statusMsg');
+
+    for (let h = 0; h < 24; h++) {
+      const val = String(h).padStart(2, '0');
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${val} giờ`;
+      hourSelect.appendChild(opt);
+    }
+
+    for (let m = 0; m < 60; m++) {
+      const val = String(m).padStart(2, '0');
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${val} phút`;
+      minuteSelect.appendChild(opt);
+    }
 
     function getTodayStr() {
       const d = new Date();
@@ -495,9 +534,8 @@
 
     function setNowTime() {
       const d = new Date();
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mm = String(d.getMinutes()).padStart(2, '0');
-      timeInput.value = `${hh}:${mm}`;
+      hourSelect.value = String(d.getHours()).padStart(2, '0');
+      minuteSelect.value = String(d.getMinutes()).padStart(2, '0');
     }
 
     viewDateInput.value = getTodayStr();
@@ -632,7 +670,7 @@
       const submitBtn = document.getElementById('submitBtn');
       const kid = document.querySelector('input[name="kid"]:checked').value;
       const amount = Number(amountInput.value);
-      const time = timeInput.value;
+      const time = `${hourSelect.value}:${minuteSelect.value}`;
       const milkType = document.getElementById('typeInput').value;
       const note = document.getElementById('noteInput').value;
       const password = passwordInput.value;
@@ -657,7 +695,7 @@
 
         localStorage.setItem('baoboi_milk_pwd', password);
         statusMsg.style.color = '#059669';
-        statusMsg.textContent = `✅ Đã lưu ${amount}ml cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
+        statusMsg.textContent = `✅ Đã lưu ${amount}ml lúc ${time} cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
         document.getElementById('noteInput').value = '';
         setNowTime();
         await loadRecords();
