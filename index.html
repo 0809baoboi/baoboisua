@@ -607,7 +607,7 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="growthDateInput">Ngày đo (lần đầu là ngày sinh)</label>
+            <label for="growthDateInput">Ngày đo (ngày/tháng/năm)</label>
             <input type="date" id="growthDateInput" required />
           </div>
           <div class="field">
@@ -670,6 +670,15 @@
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
+    }
+
+    // Chuyển YYYY-MM-DD sang DD/MM/YYYY cho toàn bộ hiển thị phần chiều cao & cân nặng
+    function formatDateDMY(dateStr) {
+      if (!dateStr) return '';
+      const parts = String(dateStr).split('-');
+      if (parts.length !== 3) return dateStr;
+      const [y, m, d] = parts;
+      return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
     }
 
     function setNowTime() {
@@ -849,6 +858,7 @@
 
       return {
         birthDate: birthDateStr,
+        birthDateDMY: formatDateDMY(birthDateStr),
         totalDays: diffDays,
         totalWeeks,
         remDays,
@@ -888,11 +898,11 @@
       const ageInfo = calcBabyAge(birthRec.date, getTodayStr());
 
       const ageHtml = ageInfo
-        ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDate}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
+        ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDateDMY}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
         : '';
 
       const latestText = formatGrowthText(latest);
-      const dateText = `Đo mới nhất: ${latest.date}`;
+      const dateText = `Đo mới nhất: ${formatDateDMY(latest.date)}`;
 
       // 1. Từ lúc sinh: giữ đủ ngày, tuần, tháng
       const firstWeightRec = sortedAsc.find((r) => r.weightKg && r.weightKg > 0);
@@ -911,7 +921,7 @@
       }
 
       const fromBirthHtml =
-        `<div class="growth-block-title">1. Từ lúc sinh (${birthRec.date} → ${latest.date}):</div>` +
+        `<div class="growth-block-title">1. Từ lúc sinh (${formatDateDMY(birthRec.date)} → ${formatDateDMY(latest.date)}):</div>` +
         (birthLines.length ? birthLines.join('<br>') : 'Chưa có đủ số đo để tính');
 
       // 2. Từ lần nhập gần nhất: bỏ tính theo tháng, chỉ giữ ngày & tuần
@@ -922,12 +932,12 @@
       if (latest.weightKg && prevWeightRec) {
         const diffW = latest.weightKg - prevWeightRec.weightKg;
         const daysW = diffDaysBetween(prevWeightRec.date, latest.date);
-        prevLines.push(`⚖️ Cân nặng (${prevWeightRec.date}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, false)}`);
+        prevLines.push(`⚖️ Cân nặng (${formatDateDMY(prevWeightRec.date)}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, false)}`);
       }
       if (latest.heightCm && prevHeightRec) {
         const diffH = latest.heightCm - prevHeightRec.heightCm;
         const daysH = diffDaysBetween(prevHeightRec.date, latest.date);
-        prevLines.push(`📏 Chiều cao (${prevHeightRec.date}, ${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, false)}`);
+        prevLines.push(`📏 Chiều cao (${formatDateDMY(prevHeightRec.date)}, ${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, false)}`);
       }
 
       const fromPrevHtml =
@@ -983,7 +993,7 @@
             <div class="log-top">
               <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
               <span class="log-ml">${formatGrowthText(item)}</span>
-              <span class="log-time">• ${item.date}</span>
+              <span class="log-time">• ${formatDateDMY(item.date)}</span>
             </div>
             ${item.note ? `<div class="log-meta">${item.note}</div>` : ''}
           </div>
@@ -1053,122 +1063,4 @@
           return;
         }
 
-        localStorage.setItem('baoboi_milk_pwd', password);
-        statusMsg.style.color = '#059669';
-        statusMsg.textContent = `✅ Đã lưu ${amount}ml lúc ${time} cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
-        document.getElementById('noteInput').value = '';
-        setNowTime();
-        await loadRecords();
-      } catch (err) {
-        statusMsg.style.color = '#e11d48';
-        statusMsg.textContent = '❌ Lỗi kết nối mạng';
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById('growthForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const gBtn = document.getElementById('growthSubmitBtn');
-      const kid = document.querySelector('input[name="gKid"]:checked').value;
-      const weightKg = document.getElementById('weightInput').value;
-      const heightCm = document.getElementById('heightInput').value;
-      const date = growthDateInput.value;
-      const note = document.getElementById('growthNoteInput').value;
-      const password = passwordInput.value;
-
-      if (!password) {
-        growthStatusMsg.style.color = '#e11d48';
-        growthStatusMsg.textContent = '❌ Vui lòng nhập mật khẩu lưu ở ô phía trên trước.';
-        return;
-      }
-
-      gBtn.disabled = true;
-      growthStatusMsg.style.color = '#6b7280';
-      growthStatusMsg.textContent = '⏳ Đang lưu chiều cao / cân nặng...';
-
-      try {
-        const res = await fetch('/api/growth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ kid, date, weightKg, heightCm, note, password })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          growthStatusMsg.style.color = '#e11d48';
-          growthStatusMsg.textContent = '❌ ' + (data.error || 'Lưu thất bại');
-          return;
-        }
-
-        localStorage.setItem('baoboi_milk_pwd', password);
-        growthStatusMsg.style.color = '#059669';
-        growthStatusMsg.textContent = `✅ Đã lưu chỉ số cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
-        document.getElementById('weightInput').value = '';
-        document.getElementById('heightInput').value = '';
-        document.getElementById('growthNoteInput').value = '';
-        await loadGrowth();
-      } catch (err) {
-        growthStatusMsg.style.color = '#e11d48';
-        growthStatusMsg.textContent = '❌ Lỗi kết nối mạng';
-      } finally {
-        gBtn.disabled = false;
-      }
-    });
-
-    async function deleteRecord(id) {
-      let pwd = passwordInput.value || localStorage.getItem('baoboi_milk_pwd');
-      if (!pwd) {
-        pwd = prompt('Nhập mật khẩu để xóa cữ này:');
-      } else if (!confirm('Bạn có chắc muốn xóa cữ sữa này không?')) {
-        return;
-      }
-      if (!pwd) return;
-
-      try {
-        const res = await fetch('/api/milk', {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id, password: pwd })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          alert(data.error || 'Xóa không thành công');
-          return;
-        }
-        await loadRecords();
-      } catch (err) {
-        alert('Có lỗi kết nối khi xóa');
-      }
-    }
-
-    async function deleteGrowth(id) {
-      let pwd = passwordInput.value || localStorage.getItem('baoboi_milk_pwd');
-      if (!pwd) {
-        pwd = prompt('Nhập mật khẩu để xóa lần đo này:');
-      } else if (!confirm('Bạn có chắc muốn xóa lần đo này không?')) {
-        return;
-      }
-      if (!pwd) return;
-
-      try {
-        const res = await fetch('/api/growth', {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id, password: pwd })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          alert(data.error || 'Xóa không thành công');
-          return;
-        }
-        await loadGrowth();
-      } catch (err) {
-        alert('Có lỗi kết nối khi xóa');
-      }
-    }
-
-    loadRecords();
-    loadGrowth();
-  </script>
-</body>
-</html>
+        localStorage.setItem('baoboi
