@@ -418,6 +418,15 @@
       color: var(--muted);
       margin-top: 2px;
     }
+
+    .growth-pace {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -544,11 +553,13 @@
           <div style="font-weight:700; color:#1d4ed8;">👦 Bé Bảo (mới nhất)</div>
           <div class="growth-stat" id="baoGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="baoGrowthDate"></div>
+          <div class="growth-pace" id="baoGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
         </div>
         <div class="growth-box boi">
           <div style="font-weight:700; color:#be185d;">👧 Bé Bối (mới nhất)</div>
           <div class="growth-stat" id="boiGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="boiGrowthDate"></div>
+          <div class="growth-pace" id="boiGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
         </div>
       </div>
 
@@ -776,15 +787,82 @@
       return parts.join(' • ') || 'Chưa có số đo';
     }
 
+    function formatSigned(val, unit, decimals = 2) {
+      const num = Number(val);
+      const sign = num > 0 ? '+' : '';
+      return `${sign}${num.toFixed(decimals)} ${unit}`;
+    }
+
+    // Hàm tính mức tăng từ lần nhập trước đó đến lần mới nhất, kèm tăng/tuần, tăng/tháng và tổng tăng
+    function calcGrowthStats(kidRecordsDesc) {
+      if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
+        return {
+          latestText: 'Chưa có số đo',
+          dateText: '',
+          paceHtml: 'Cần nhập số đo để theo dõi tăng trưởng'
+        };
+      }
+
+      const latest = kidRecordsDesc[0];
+      const latestText = formatGrowthText(latest);
+      const dateText = `Đo ngày: ${latest.date}`;
+
+      if (kidRecordsDesc.length < 2) {
+        return {
+          latestText,
+          dateText,
+          paceHtml: 'Đã có 1 lần đo — nhập thêm lần đo tiếp theo để tính mức tăng từ lần trước, mỗi tuần & mỗi tháng.'
+        };
+      }
+
+      const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && r.weightKg > 0);
+      const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && r.heightCm > 0);
+      const firstRec = kidRecordsDesc[kidRecordsDesc.length - 1];
+
+      const lines = [];
+
+      if (latest.weightKg && prevWeightRec) {
+        const diffW = latest.weightKg - prevWeightRec.weightKg;
+        const daysW = Math.max(1, Math.round((new Date(latest.date + 'T00:00:00') - new Date(prevWeightRec.date + 'T00:00:00')) / 86400000));
+        const perWeekW = (diffW / daysW) * 7;
+        const perMonthW = (diffW / daysW) * 30.44;
+        const totalDiffW = firstRec.weightKg ? latest.weightKg - firstRec.weightKg : diffW;
+        lines.push(
+          `⚖️ Từ lần trước (${prevWeightRec.date} → ${latest.date}, ${daysW} ngày): <b>${formatSigned(diffW, 'kg', 2)}</b> • <b>${formatSigned(perWeekW, 'kg/tuần', 2)}</b> • <b>${formatSigned(perMonthW, 'kg/tháng', 2)}</b> (tổng ${formatSigned(totalDiffW, 'kg', 2)})`
+        );
+      }
+
+      if (latest.heightCm && prevHeightRec) {
+        const diffH = latest.heightCm - prevHeightRec.heightCm;
+        const daysH = Math.max(1, Math.round((new Date(latest.date + 'T00:00:00') - new Date(prevHeightRec.date + 'T00:00:00')) / 86400000));
+        const perWeekH = (diffH / daysH) * 7;
+        const perMonthH = (diffH / daysH) * 30.44;
+        const totalDiffH = firstRec.heightCm ? latest.heightCm - firstRec.heightCm : diffH;
+        lines.push(
+          `📏 Từ lần trước (${prevHeightRec.date} → ${latest.date}, ${daysH} ngày): <b>${formatSigned(diffH, 'cm', 1)}</b> • <b>${formatSigned(perWeekH, 'cm/tuần', 1)}</b> • <b>${formatSigned(perMonthH, 'cm/tháng', 1)}</b> (tổng ${formatSigned(totalDiffH, 'cm', 1)})`
+        );
+      }
+
+      return {
+        latestText,
+        dateText,
+        paceHtml: lines.length ? lines.join('<br>') : 'Chưa đủ dữ liệu để tính chênh lệch.'
+      };
+    }
+
     function renderGrowth() {
-      const latestBao = allGrowth.find((g) => g.kid === 'bao');
-      const latestBoi = allGrowth.find((g) => g.kid === 'boi');
+      const baoList = allGrowth.filter((g) => g.kid === 'bao');
+      const boiList = allGrowth.filter((g) => g.kid === 'boi');
 
-      document.getElementById('baoGrowthLatest').textContent = latestBao ? formatGrowthText(latestBao) : 'Chưa có số đo';
-      document.getElementById('baoGrowthDate').textContent = latestBao ? `Đo ngày: ${latestBao.date}` : '';
+      const baoStats = calcGrowthStats(baoList);
+      document.getElementById('baoGrowthLatest').textContent = baoStats.latestText;
+      document.getElementById('baoGrowthDate').textContent = baoStats.dateText;
+      document.getElementById('baoGrowthPace').innerHTML = baoStats.paceHtml;
 
-      document.getElementById('boiGrowthLatest').textContent = latestBoi ? formatGrowthText(latestBoi) : 'Chưa có số đo';
-      document.getElementById('boiGrowthDate').textContent = latestBoi ? `Đo ngày: ${latestBoi.date}` : '';
+      const boiStats = calcGrowthStats(boiList);
+      document.getElementById('boiGrowthLatest').textContent = boiStats.latestText;
+      document.getElementById('boiGrowthDate').textContent = boiStats.dateText;
+      document.getElementById('boiGrowthPace').innerHTML = boiStats.paceHtml;
 
       const listEl = document.getElementById('growthList');
       let list = [...allGrowth];
