@@ -1,20 +1,10 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nhật ký sữa của Bảo & Bối</title>
-  <style>
-    :root {
+:root {
       --bg-grad: linear-gradient(160deg, #eff8ff 0%, #e0f2fe 52%, #f8fcff 100%);
       --card: rgba(255, 255, 255, 0.96);
       --sky: #0ea5e9;
       --sky-dark: #0369a1;
-      --sky-mid: #38bdf8;
       --sky-soft: #e0f2fe;
       --sky-tint: #f0f9ff;
-      --mint-soft: #ecfdf5;
-      --mint-border: #bbf7d0;
       --text: #1e293b;
       --muted: #64748b;
       --border: #bae6fd;
@@ -52,20 +42,10 @@
       background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
     }
 
-    .header-icons {
-      display: inline-flex;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--sky-soft);
-      font-size: 1.05rem;
-    }
-
     .header h1 {
       margin: 8px 0 6px;
       font-size: 1.52rem;
       color: var(--sky-dark);
-      letter-spacing: -0.2px;
     }
 
     .header p {
@@ -94,11 +74,6 @@
       padding: 8px 12px;
       border-radius: 12px;
       cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .date-bar button:hover {
-      background: #bae6fd;
     }
 
     .date-bar input[type="date"] {
@@ -146,18 +121,8 @@
     .kid-card.bao .kid-title { color: #0369a1; }
     .kid-card.boi .kid-title { color: #0284c7; }
 
-    .ml-total {
-      font-size: 1.7rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #0f172a;
-    }
-
-    .ml-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+    .ml-total { font-size: 1.7rem; font-weight: 800; line-height: 1.1; color: #0f172a; }
+    .ml-sub { font-size: 0.82rem; color: var(--muted); margin-top: 5px; }
 
     .last-feed {
       margin-top: 10px;
@@ -167,12 +132,7 @@
       color: var(--text);
     }
 
-    .form-title {
-      margin: 0 0 12px;
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--sky-dark);
-    }
+    .form-title { margin: 0 0 12px; font-size: 1.06rem; font-weight: 700; color: var(--sky-dark); }
 
     .kid-selector {
       display: grid;
@@ -204,12 +164,7 @@
       color: var(--sky-dark);
     }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
     .preset-btn {
       flex: 1 1 28%;
@@ -221,22 +176,15 @@
       font-size: 0.9rem;
       color: var(--sky-dark);
       cursor: pointer;
-      transition: 0.15s;
     }
 
-    .preset-btn:hover { background: #e0f2fe; }
     .preset-btn.active {
       background: var(--sky);
       color: #ffffff;
       border-color: var(--sky);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 
     .field label {
       display: block;
@@ -256,12 +204,6 @@
       color: var(--text);
     }
 
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--sky);
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
-    }
-
     .time-24-wrap { display: flex; align-items: center; gap: 6px; }
     .time-24-wrap select { text-align: center; font-weight: 700; padding: 10px 6px; }
     .time-colon { font-weight: 800; color: var(--sky); font-size: 1.1rem; }
@@ -278,10 +220,8 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
-      transition: 0.15s;
     }
 
-    .submit-btn:hover { filter: brightness(1.03); }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .status-msg { margin-top: 8px; text-align: center; font-size: 0.88rem; font-weight: 600; min-height: 20px; }
 
@@ -370,462 +310,3 @@
     }
 
     .growth-block-title { font-weight: 700; margin-bottom: 2px; color: var(--sky-dark); }
-
-    @media (max-width: 560px) {
-      .summary-grid, .growth-latest-grid, .row-2 { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card header">
-      <div class="header-icons">🍼 ☁️ 🧸</div>
-      <h1>Nhật ký sữa của Bảo & Bối</h1>
-      <p>Ghi nhanh lượng sữa từng cữ để bố mẹ theo dõi chung mỗi ngày</p>
-
-      <div class="date-bar">
-        <button type="button" id="prevDayBtn">← Hôm qua</button>
-        <input type="date" id="viewDateInput" />
-        <button type="button" id="todayBtn">Hôm nay</button>
-      </div>
-    </div>
-
-    <div class="summary-grid">
-      <div class="kid-card bao">
-        <div class="kid-title">
-          <span>👦 Bé Bảo</span>
-          <span id="baoCount">0 cữ</span>
-        </div>
-        <div class="ml-total" id="baoTotal">0 ml</div>
-        <div class="ml-sub" id="baoBreakdown">Sữa mẹ: 0 • Công thức: 0</div>
-        <div class="last-feed" id="baoLast">Chưa có cữ nào</div>
-      </div>
-
-      <div class="kid-card boi">
-        <div class="kid-title">
-          <span>👧 Bé Bối</span>
-          <span id="boiCount">0 cữ</span>
-        </div>
-        <div class="ml-total" id="boiTotal">0 ml</div>
-        <div class="ml-sub" id="boiBreakdown">Sữa mẹ: 0 • Công thức: 0</div>
-        <div class="last-feed" id="boiLast">Chưa có cữ nào</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="form-title">+ Thêm cữ sữa mới</h2>
-      <form id="milkForm">
-        <div class="kid-selector">
-          <div>
-            <input type="radio" name="kid" id="kidBao" value="bao" class="kid-radio" checked />
-            <label for="kidBao" class="kid-label">👦 Bé Bảo</label>
-          </div>
-          <div>
-            <input type="radio" name="kid" id="kidBoi" value="boi" class="kid-radio" />
-            <label for="kidBoi" class="kid-label">👧 Bé Bối</label>
-          </div>
-        </div>
-
-        <div class="preset-row">
-          <button type="button" class="preset-btn" data-ml="60">60 ml</button>
-          <button type="button" class="preset-btn" data-ml="90">90 ml</button>
-          <button type="button" class="preset-btn" data-ml="120">120 ml</button>
-          <button type="button" class="preset-btn" data-ml="150">150 ml</button>
-          <button type="button" class="preset-btn" data-ml="180">180 ml</button>
-          <button type="button" class="preset-btn" data-ml="210">210 ml</button>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="amountInput">Lượng sữa (ml)</label>
-            <input type="number" id="amountInput" min="5" max="1000" step="5" placeholder="VD: 120" required />
-          </div>
-          <div class="field">
-            <label for="hourSelect">Giờ uống (24h)</label>
-            <div class="time-24-wrap">
-              <select id="hourSelect" aria-label="Giờ"></select>
-              <span class="time-colon">:</span>
-              <select id="minuteSelect" aria-label="Phút"></select>
-            </div>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="typeInput">Loại sữa</label>
-            <select id="typeInput">
-              <option value="Sữa công thức">Sữa công thức</option>
-              <option value="Sữa mẹ">Sữa mẹ</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="passwordInput">Mật khẩu lưu</label>
-            <input type="password" id="passwordInput" placeholder="Tự nhớ sau lần 1" required />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="noteInput">Ghi chú (không bắt buộc)</label>
-          <input type="text" id="noteInput" placeholder="VD: Uống hết sạch, ngủ ngon..." />
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">Lưu cữ sữa</button>
-        <div class="status-msg" id="statusMsg"></div>
-      </form>
-    </div>
-
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 class="form-title" style="margin:0;">Chi tiết các cữ trong ngày</h2>
-        <button type="button" id="refreshBtn" style="border:1px solid #bae6fd; background:var(--sky-soft); color:var(--sky-dark); padding:6px 12px; border-radius:10px; font-weight:700; cursor:pointer;">Làm mới</button>
-      </div>
-
-      <div class="filter-row">
-        <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
-        <button type="button" class="filter-btn" data-filter="bao">👦 Bé Bảo</button>
-        <button type="button" class="filter-btn" data-filter="boi">👧 Bé Bối</button>
-      </div>
-
-      <div class="log-list" id="logList">
-        <div class="empty">Đang tải dữ liệu...</div>
-      </div>
-    </div>
-
-    <div class="card" id="growthSection">
-      <h2 class="form-title">📏 Chiều cao, Cân nặng & Tuổi của hai bé</h2>
-
-      <div class="growth-latest-grid">
-        <div class="growth-box bao">
-          <div style="font-weight:700; color:#0369a1;">👦 Bé Bảo (mới nhất)</div>
-          <div class="growth-stat" id="baoGrowthLatest">Chưa có số đo</div>
-          <div class="growth-date" id="baoGrowthDate"></div>
-          <div class="growth-age" id="baoGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
-          <div class="growth-section-block" id="baoFromBirth"></div>
-          <div class="growth-section-block" id="baoFromPrev"></div>
-        </div>
-        <div class="growth-box boi">
-          <div style="font-weight:700; color:#0284c7;">👧 Bé Bối (mới nhất)</div>
-          <div class="growth-stat" id="boiGrowthLatest">Chưa có số đo</div>
-          <div class="growth-date" id="boiGrowthDate"></div>
-          <div class="growth-age" id="boiGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
-          <div class="growth-section-block" id="boiFromBirth"></div>
-          <div class="growth-section-block" id="boiFromPrev"></div>
-        </div>
-      </div>
-
-      <form id="growthForm">
-        <div class="kid-selector">
-          <div>
-            <input type="radio" name="gKid" id="gKidBao" value="bao" class="kid-radio" checked />
-            <label for="gKidBao" class="kid-label">👦 Bé Bảo</label>
-          </div>
-          <div>
-            <input type="radio" name="gKid" id="gKidBoi" value="boi" class="kid-radio" />
-            <label for="gKidBoi" class="kid-label">👧 Bé Bối</label>
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="weightInput">Cân nặng (kg)</label>
-            <input type="number" id="weightInput" min="0.5" max="100" step="0.05" placeholder="VD: 6.45" />
-          </div>
-          <div class="field">
-            <label for="heightInput">Chiều cao (cm)</label>
-            <input type="number" id="heightInput" min="20" max="200" step="0.5" placeholder="VD: 65.5" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="growthDateInput">Ngày đo (lần đầu là ngày sinh)</label>
-            <input type="date" id="growthDateInput" required />
-          </div>
-          <div class="field">
-            <label for="growthNoteInput">Ghi chú (không bắt buộc)</label>
-            <input type="text" id="growthNoteInput" placeholder="VD: Lúc sinh, khám định kỳ..." />
-          </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="growthSubmitBtn">Lưu chiều cao / cân nặng</button>
-        <div class="status-msg" id="growthStatusMsg"></div>
-      </form>
-
-      <div style="margin-top:14px;">
-        <div class="filter-row">
-          <button type="button" class="filter-btn active" data-gfilter="all">Tất cả</button>
-          <button type="button" class="filter-btn" data-gfilter="bao">👦 Bé Bảo</button>
-          <button type="button" class="filter-btn" data-gfilter="boi">👧 Bé Bối</button>
-        </div>
-        <div class="log-list" id="growthList">
-          <div class="empty">Đang tải lịch sử cân nặng, chiều cao...</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    let allRecords = [];
-    let allGrowth = [];
-    let currentFilter = 'all';
-    let currentGrowthFilter = 'all';
-
-    const viewDateInput = document.getElementById('viewDateInput');
-    const growthDateInput = document.getElementById('growthDateInput');
-    const hourSelect = document.getElementById('hourSelect');
-    const minuteSelect = document.getElementById('minuteSelect');
-    const amountInput = document.getElementById('amountInput');
-    const passwordInput = document.getElementById('passwordInput');
-    const statusMsg = document.getElementById('statusMsg');
-    const growthStatusMsg = document.getElementById('growthStatusMsg');
-
-    for (let h = 0; h < 24; h++) {
-      const val = String(h).padStart(2, '0');
-      const opt = document.createElement('option');
-      opt.value = val;
-      opt.textContent = `${val} giờ`;
-      hourSelect.appendChild(opt);
-    }
-
-    for (let m = 0; m < 60; m++) {
-      const val = String(m).padStart(2, '0');
-      const opt = document.createElement('option');
-      opt.value = val;
-      opt.textContent = `${val} phút`;
-      minuteSelect.appendChild(opt);
-    }
-
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function formatDMY(dateStr) {
-      const parts = String(dateStr || '').slice(0, 10).split('-');
-      if (parts.length !== 3) return String(dateStr || '');
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
-    function setNowTime() {
-      const d = new Date();
-      hourSelect.value = String(d.getHours()).padStart(2, '0');
-      minuteSelect.value = String(d.getMinutes()).padStart(2, '0');
-    }
-
-    viewDateInput.value = getTodayStr();
-    growthDateInput.value = getTodayStr();
-    setNowTime();
-
-    const savedPwd = localStorage.getItem('baoboi_milk_pwd');
-    if (savedPwd) passwordInput.value = savedPwd;
-
-    document.querySelectorAll('.preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        amountInput.value = btn.dataset.ml;
-      });
-    });
-
-    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.dataset.filter;
-        renderLogs();
-      });
-    });
-
-    document.querySelectorAll('.filter-btn[data-gfilter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn[data-gfilter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentGrowthFilter = btn.dataset.gfilter;
-        renderGrowth();
-      });
-    });
-
-    document.getElementById('prevDayBtn').addEventListener('click', () => {
-      const cur = new Date(viewDateInput.value + 'T00:00:00');
-      cur.setDate(cur.getDate() - 1);
-      const y = cur.getFullYear();
-      const m = String(cur.getMonth() + 1).padStart(2, '0');
-      const d = String(cur.getDate()).padStart(2, '0');
-      viewDateInput.value = `${y}-${m}-${d}`;
-      renderAll();
-    });
-
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      viewDateInput.value = getTodayStr();
-      setNowTime();
-      renderAll();
-    });
-
-    viewDateInput.addEventListener('change', renderAll);
-    document.getElementById('refreshBtn').addEventListener('click', () => {
-      loadRecords();
-      loadGrowth();
-    });
-
-    function calcElapsedText(dateStr, timeStr) {
-      const target = new Date(`${dateStr}T${timeStr}:00`);
-      const diffMs = Date.now() - target.getTime();
-      if (isNaN(diffMs) || diffMs < 0) return `Lúc ${timeStr}`;
-      const mins = Math.floor(diffMs / 60000);
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      if (h === 0) return `Cữ gần nhất: ${timeStr} (${m} phút trước)`;
-      return `Cữ gần nhất: ${timeStr} (${h}g ${m}p trước)`;
-    }
-
-    function updateKidSummary(kidKey, recordsOfDay) {
-      const list = recordsOfDay.filter((r) => r.kid === kidKey);
-      const total = list.reduce((sum, r) => sum + r.amount, 0);
-      const bm = list.filter((r) => r.milkType === 'Sữa mẹ').reduce((s, r) => s + r.amount, 0);
-      const fm = total - bm;
-
-      document.getElementById(`${kidKey}Count`).textContent = `${list.length} cữ`;
-      document.getElementById(`${kidKey}Total`).textContent = `${total} ml`;
-      document.getElementById(`${kidKey}Breakdown`).textContent = `Sữa mẹ: ${bm} • Công thức: ${fm}`;
-
-      const lastEl = document.getElementById(`${kidKey}Last`);
-      if (list.length === 0) {
-        lastEl.textContent = 'Chưa có cữ nào';
-      } else {
-        const latest = list[0];
-        lastEl.textContent = calcElapsedText(latest.date, latest.time);
-      }
-    }
-
-    function renderLogs() {
-      const selectedDate = viewDateInput.value;
-      const listEl = document.getElementById('logList');
-      let dayRecords = allRecords.filter((r) => r.date === selectedDate);
-      if (currentFilter !== 'all') {
-        dayRecords = dayRecords.filter((r) => r.kid === currentFilter);
-      }
-
-      if (!dayRecords.length) {
-        listEl.innerHTML = '<div class="empty">Chưa có cữ sữa nào được ghi trong ngày này.</div>';
-        return;
-      }
-
-      listEl.innerHTML = '';
-      dayRecords.forEach((item) => {
-        const div = document.createElement('div');
-        div.className = 'log-item';
-
-        const isBao = item.kid === 'bao';
-        div.innerHTML = `
-          <div class="log-left">
-            <div class="log-top">
-              <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
-              <span class="log-ml">${item.amount} ml</span>
-              <span class="log-time">• ${item.time}</span>
-            </div>
-            <div class="log-meta">${item.milkType}${item.note ? ' — ' + item.note : ''}</div>
-          </div>
-          <button type="button" class="del-btn">Xóa</button>
-        `;
-
-        div.querySelector('.del-btn').addEventListener('click', () => deleteRecord(item.id));
-        listEl.appendChild(div);
-      });
-    }
-
-    function formatGrowthText(item) {
-      const parts = [];
-      if (item.weightKg) parts.push(`⚖️ ${item.weightKg} kg`);
-      if (item.heightCm) parts.push(`📏 ${item.heightCm} cm`);
-      return parts.join(' • ') || 'Chưa có số đo';
-    }
-
-    function formatSigned(val, unit, decimals = 2) {
-      const num = Number(val);
-      const sign = num > 0 ? '+' : '';
-      return `${sign}${num.toFixed(decimals)} ${unit}`;
-    }
-
-    function diffDaysBetween(fromDateStr, toDateStr) {
-      const d1 = new Date(`${fromDateStr}T00:00:00`);
-      const d2 = new Date(`${toDateStr}T00:00:00`);
-      return Math.max(1, Math.round((d2 - d1) / 86400000));
-    }
-
-    function calcBabyAge(birthDateStr, targetDateStr = getTodayStr()) {
-      if (!birthDateStr) return null;
-      const birth = new Date(`${birthDateStr}T00:00:00`);
-      const target = new Date(`${targetDateStr}T00:00:00`);
-      if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
-
-      const diffDays = Math.max(0, Math.floor((target - birth) / 86400000));
-      const totalWeeks = Math.floor(diffDays / 7);
-      const remDays = diffDays % 7;
-
-      let years = target.getFullYear() - birth.getFullYear();
-      let months = target.getMonth() - birth.getMonth();
-      let days = target.getDate() - birth.getDate();
-
-      if (days < 0) {
-        months -= 1;
-        const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
-        days += prevMonthLastDay;
-      }
-      if (months < 0) {
-        years -= 1;
-        months += 12;
-      }
-
-      const ageParts = [];
-      if (years > 0) ageParts.push(`${years} tuổi`);
-      if (months > 0) ageParts.push(`${months} tháng`);
-      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ngày`);
-
-      return {
-        birthDate: birthDateStr,
-        totalDays: diffDays,
-        totalWeeks,
-        remDays,
-        weeksText: remDays > 0 ? `${totalWeeks} tuần ${remDays} ngày` : `${totalWeeks} tuần`,
-        ageText: ageParts.join(' ')
-      };
-    }
-
-    function formatMetricRates(diffVal, days, unit, decimals, includeMonth = true) {
-      const perDay = diffVal / days;
-      const perWeek = perDay * 7;
-      const perMonth = perDay * 30.44;
-      const parts = [
-        `${formatSigned(perDay, unit + '/ngày', decimals + 1)}`,
-        `${formatSigned(perWeek, unit + '/tuần', decimals)}`
-      ];
-      if (includeMonth) {
-        parts.push(`${formatSigned(perMonth, unit + '/tháng', decimals)}`);
-      }
-      return `<b>${formatSigned(diffVal, unit, decimals)}</b> (${parts.join(' • ')})`;
-    }
-
-    function calcGrowthStats(kidRecordsDesc) {
-      if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
-        return {
-          latestText: 'Chưa có số đo',
-          dateText: '',
-          ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi',
-          fromBirthHtml: '<div class="growth-block-title">1. Từ lúc sinh:</div>Chưa có dữ liệu',
-          fromPrevHtml: '<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>Chưa có dữ liệu'
-        };
-      }
-
-      const sortedAsc = [...kidRecordsDesc].sort((a, b) => a.date.localeCompare(b.date));
-      const birthRec = sortedAsc[0];
-      const latest = kidRecordsDesc[0];
-      const ageInfo = calcBabyAge(birthRec.date, getTodayStr());
-
-      const ageHtml = ageInfo
-        ? `🎂 Sinh/đo đầu: <b>${formatDMY(birthRec.date)}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
-        : '';
-
-      const latestText = formatGrowthText(
