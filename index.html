@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhật ký sữa của Bảo & Bối</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #fff5f8 0%, #fffaf2 100%);
+      --card: #ffffff;
+      --pink: #f45d8c;
+      --pink-soft: #ffe8f0;
+      --blue: #3b82f6;
+      --blue-soft: #e8f2ff;
+      --text: #374151;
+      --muted: #6b7280;
+      --border: #f3e5ea;
+      --shadow: 0 8px 24px rgba(244, 93, 140, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 12px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 4px 0 6px;
+      font-size: 1.5rem;
+      color: var(--pink);
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      background: #fff9fb;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .date-bar button {
+      border: none;
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .date-bar input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kid-card {
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid transparent;
+    }
+
+    .kid-card.bao {
+      background: #f4f9ff;
+      border-color: #dbeafe;
+    }
+
+    .kid-card.boi {
+      background: #fff6f9;
+      border-color: #fce7f3;
+    }
+
+    .kid-title {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .kid-card.bao .kid-title { color: #1d4ed8; }
+    .kid-card.boi .kid-title { color: #be185d; }
+
+    .ml-total {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .ml-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .last-feed {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .form-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kid-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kid-radio {
+      display: none;
+    }
+
+    .kid-label {
+      text-align: center;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      user-select: none;
+    }
+
+    #kidBao:checked + .kid-label {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: #1d4ed8;
+    }
+
+    #kidBoi:checked + .kid-label {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: #be185d;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      flex: 1 1 28%;
+      padding: 9px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff9fb;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .preset-btn:active, .preset-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(244, 93, 140, 0.25);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fffafc;
+      border: 1px solid var(--border);
+    }
+
+    .log-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .log-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge.bao { background: var(--blue-soft); color: #1d4ed8; }
+    .badge.boi { background: var(--pink-soft); color: #be185d; }
+
+    .log-ml {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .log-time {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .log-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header">
+      <div>🍼 🌸 🧸</div>
+      <h1>Nhật ký sữa của Bảo & Bối</h1>
+      <p>Ghi nhanh lượng sữa từng cữ để bố mẹ theo dõi chung mỗi ngày</p>
+
+      <div class="date-bar">
+        <button type="button" id="prevDayBtn">← Hôm qua</button>
+        <input type="date" id="viewDateInput" />
+        <button type="button" id="todayBtn">Hôm nay</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="kid-card bao">
+        <div class="kid-title">
+          <span>👦 Bé Bảo</span>
+          <span id="baoCount">0 cữ</span>
+        </div>
+        <div class="ml-total" id="baoTotal">0 ml</div>
+        <div class="ml-sub" id="baoBreakdown">Sữa mẹ: 0 • Công thức: 0</div>
+        <div class="last-feed" id="baoLast">Chưa có cữ nào</div>
+      </div>
+
+      <div class="kid-card boi">
+        <div class="kid-title">
+          <span>👧 Bé Bối</span>
+          <span id="boiCount">0 cữ</span>
+        </div>
+        <div class="ml-total" id="boiTotal">0 ml</div>
+        <div class="ml-sub" id="boiBreakdown">Sữa mẹ: 0 • Công thức: 0</div>
+        <div class="last-feed" id="boiLast">Chưa có cữ nào</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="form-title">+ Thêm cữ sữa mới</h2>
+      <form id="milkForm">
+        <div class="kid-selector">
+          <div>
+            <input type="radio" name="kid" id="kidBao" value="bao" class="kid-radio" checked />
+            <label for="kidBao" class="kid-label">👦 Bé Bảo</label>
+          </div>
+          <div>
+            <input type="radio" name="kid" id="kidBoi" value="boi" class="kid-radio" />
+            <label for="kidBoi" class="kid-label">👧 Bé Bối</label>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-ml="60">60 ml</button>
+          <button type="button" class="preset-btn" data-ml="90">90 ml</button>
+          <button type="button" class="preset-btn" data-ml="120">120 ml</button>
+          <button type="button" class="preset-btn" data-ml="150">150 ml</button>
+          <button type="button" class="preset-btn" data-ml="180">180 ml</button>
+          <button type="button" class="preset-btn" data-ml="210">210 ml</button>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="amountInput">Lượng sữa (ml)</label>
+            <input type="number" id="amountInput" min="5" max="1000" step="5" placeholder="VD: 120" required />
+          </div>
+          <div class="field">
+            <label for="timeInput">Giờ uống</label>
+            <input type="time" id="timeInput" required />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="typeInput">Loại sữa</label>
+            <select id="typeInput">
+              <option value="Sữa công thức">Sữa công thức</option>
+              <option value="Sữa mẹ">Sữa mẹ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="passwordInput">Mật khẩu lưu</label>
+            <input type="password" id="passwordInput" placeholder="Tự nhớ sau lần 1" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="noteInput">Ghi chú (không bắt buộc)</label>
+          <input type="text" id="noteInput" placeholder="VD: Uống hết sạch, ngủ ngon..." />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Lưu cữ sữa</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 class="form-title" style="margin:0;">Chi tiết các cữ trong ngày</h2>
+        <button type="button" id="refreshBtn" style="border:none; background:var(--pink-soft); color:var(--pink); padding:6px 12px; border-radius:10px; font-weight:600; cursor:pointer;">Làm mới</button>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+        <button type="button" class="filter-btn" data-filter="bao">👦 Bé Bảo</button>
+        <button type="button" class="filter-btn" data-filter="boi">👧 Bé Bối</button>
+      </div>
+
+      <div class="log-list" id="logList">
+        <div class="empty">Đang tải dữ liệu...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allRecords = [];
+    let currentFilter = 'all';
+
+    const viewDateInput = document.getElementById('viewDateInput');
+    const timeInput = document.getElementById('timeInput');
+    const amountInput = document.getElementById('amountInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      timeInput.value = `${hh}:${mm}`;
+    }
+
+    viewDateInput.value = getTodayStr();
+    setNowTime();
+
+    const savedPwd = localStorage.getItem('baoboi_milk_pwd');
+    if (savedPwd) passwordInput.value = savedPwd;
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        amountInput.value = btn.dataset.ml;
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderLogs();
+      });
+    });
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      const cur = new Date(viewDateInput.value + 'T00:00:00');
+      cur.setDate(cur.getDate() - 1);
+      const y = cur.getFullYear();
+      const m = String(cur.getMonth() + 1).padStart(2, '0');
+      const d = String(cur.getDate()).padStart(2, '0');
+      viewDateInput.value = `${y}-${m}-${d}`;
+      renderAll();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      viewDateInput.value = getTodayStr();
+      setNowTime();
+      renderAll();
+    });
+
+    viewDateInput.addEventListener('change', renderAll);
+    document.getElementById('refreshBtn').addEventListener('click', loadRecords);
+
+    function calcElapsedText(dateStr, timeStr) {
+      const target = new Date(`${dateStr}T${timeStr}:00`);
+      const diffMs = Date.now() - target.getTime();
+      if (isNaN(diffMs) || diffMs < 0) return `Lúc ${timeStr}`;
+      const mins = Math.floor(diffMs / 60000);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `Cữ gần nhất: ${timeStr} (${m} phút trước)`;
+      return `Cữ gần nhất: ${timeStr} (${h}g ${m}p trước)`;
+    }
+
+    function updateKidSummary(kidKey, recordsOfDay) {
+      const list = recordsOfDay.filter((r) => r.kid === kidKey);
+      const total = list.reduce((sum, r) => sum + r.amount, 0);
+      const bm = list.filter((r) => r.milkType === 'Sữa mẹ').reduce((s, r) => s + r.amount, 0);
+      const fm = total - bm;
+
+      document.getElementById(`${kidKey}Count`).textContent = `${list.length} cữ`;
+      document.getElementById(`${kidKey}Total`).textContent = `${total} ml`;
+      document.getElementById(`${kidKey}Breakdown`).textContent = `Sữa mẹ: ${bm} • Công thức: ${fm}`;
+
+      const lastEl = document.getElementById(`${kidKey}Last`);
+      if (list.length === 0) {
+        lastEl.textContent = 'Chưa có cữ nào';
+      } else {
+        const latest = list[0];
+        lastEl.textContent = calcElapsedText(latest.date, latest.time);
+      }
+    }
+
+    function renderLogs() {
+      const selectedDate = viewDateInput.value;
+      const listEl = document.getElementById('logList');
+      let dayRecords = allRecords.filter((r) => r.date === selectedDate);
+      if (currentFilter !== 'all') {
+        dayRecords = dayRecords.filter((r) => r.kid === currentFilter);
+      }
+
+      if (!dayRecords.length) {
+        listEl.innerHTML = '<div class="empty">Chưa có cữ sữa nào được ghi trong ngày này.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      dayRecords.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+
+        const isBao = item.kid === 'bao';
+        div.innerHTML = `
+          <div class="log-left">
+            <div class="log-top">
+              <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
+              <span class="log-ml">${item.amount} ml</span>
+              <span class="log-time">• ${item.time}</span>
+            </div>
+            <div class="log-meta">${item.milkType}${item.note ? ' — ' + item.note : ''}</div>
+          </div>
+          <button type="button" class="del-btn">Xóa</button>
+        `;
+
+        div.querySelector('.del-btn').addEventListener('click', () => deleteRecord(item.id));
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderAll() {
+      const selectedDate = viewDateInput.value;
+      const dayRecords = allRecords.filter((r) => r.date === selectedDate);
+      updateKidSummary('bao', dayRecords);
+      updateKidSummary('boi', dayRecords);
+      renderLogs();
+    }
+
+    async function loadRecords() {
+      try {
+        const res = await fetch('/api/milk');
+        if (!res.ok) throw new Error();
+        allRecords = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById('logList').innerHTML = '<div class="empty">Không tải được dữ liệu, bấm Làm mới để thử lại.</div>';
+      }
+    }
+
+    document.getElementById('milkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const kid = document.querySelector('input[name="kid"]:checked').value;
+      const amount = Number(amountInput.value);
+      const time = timeInput.value;
+      const milkType = document.getElementById('typeInput').value;
+      const note = document.getElementById('noteInput').value;
+      const password = passwordInput.value;
+      const date = viewDateInput.value || getTodayStr();
+
+      submitBtn.disabled = true;
+      statusMsg.style.color = '#6b7280';
+      statusMsg.textContent = '⏳ Đang lưu cữ sữa...';
+
+      try {
+        const res = await fetch('/api/milk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kid, amount, milkType, date, time, note, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusMsg.style.color = '#e11d48';
+          statusMsg.textContent = '❌ ' + (data.error || 'Lưu thất bại');
+          return;
+        }
+
+        localStorage.setItem('baoboi_milk_pwd', password);
+        statusMsg.style.color = '#059669';
+        statusMsg.textContent = `✅ Đã lưu ${amount}ml cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
+        document.getElementById('noteInput').value = '';
+        setNowTime();
+        await loadRecords();
+      } catch (err) {
+        statusMsg.style.color = '#e11d48';
+        statusMsg.textContent = '❌ Lỗi kết nối mạng';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    async function deleteRecord(id) {
+      let pwd = passwordInput.value || localStorage.getItem('baoboi_milk_pwd');
+      if (!pwd) {
+        pwd = prompt('Nhập mật khẩu để xóa cữ này:');
+      } else if (!confirm('Bạn có chắc muốn xóa cữ sữa này không?')) {
+        return;
+      }
+      if (!pwd) return;
+
+      try {
+        const res = await fetch('/api/milk', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, password: pwd })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Xóa không thành công');
+          return;
+        }
+        await loadRecords();
+      } catch (err) {
+        alert('Có lỗi kết nối khi xóa');
+      }
+    }
+
+    loadRecords();
+  </script>
+</body>
+</html>
