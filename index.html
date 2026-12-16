@@ -521,4 +521,654 @@
         <div class="row-2">
           <div class="field">
             <label for="typeInput">Loại sữa</label>
-            <select id="typeInput
+            <select id="typeInput">
+              <option value="Sữa công thức">Sữa công thức</option>
+              <option value="Sữa mẹ">Sữa mẹ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="passwordInput">Mật khẩu lưu</label>
+            <input type="password" id="passwordInput" placeholder="Tự nhớ sau lần 1" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="noteInput">Ghi chú (không bắt buộc)</label>
+          <input type="text" id="noteInput" placeholder="VD: Uống hết sạch, ngủ ngon..." />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Lưu cữ sữa</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 class="form-title" style="margin:0;">Chi tiết các cữ trong ngày</h2>
+        <button type="button" id="refreshBtn" style="border:none; background:var(--pink-soft); color:var(--pink); padding:6px 12px; border-radius:10px; font-weight:600; cursor:pointer;">Làm mới</button>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả</button>
+        <button type="button" class="filter-btn" data-filter="bao">👦 Bé Bảo</button>
+        <button type="button" class="filter-btn" data-filter="boi">👧 Bé Bối</button>
+      </div>
+
+      <div class="log-list" id="logList">
+        <div class="empty">Đang tải dữ liệu...</div>
+      </div>
+    </div>
+
+    <!-- MỤC THEO DÕI CHIỀU CAO & CÂN NẶNG Ở DƯỚI CÙNG -->
+    <div class="card" id="growthSection">
+      <h2 class="form-title">📏 Chiều cao, Cân nặng & Tuổi của hai bé</h2>
+
+      <div class="growth-latest-grid">
+        <div class="growth-box bao">
+          <div style="font-weight:700; color:#1d4ed8;">👦 Bé Bảo (mới nhất)</div>
+          <div class="growth-stat" id="baoGrowthLatest">Chưa có số đo</div>
+          <div class="growth-date" id="baoGrowthDate"></div>
+          <div class="growth-age" id="baoGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
+          <div class="growth-section-block" id="baoFromBirth"></div>
+          <div class="growth-section-block" id="baoFromPrev"></div>
+        </div>
+        <div class="growth-box boi">
+          <div style="font-weight:700; color:#be185d;">👧 Bé Bối (mới nhất)</div>
+          <div class="growth-stat" id="boiGrowthLatest">Chưa có số đo</div>
+          <div class="growth-date" id="boiGrowthDate"></div>
+          <div class="growth-age" id="boiGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
+          <div class="growth-section-block" id="boiFromBirth"></div>
+          <div class="growth-section-block" id="boiFromPrev"></div>
+        </div>
+      </div>
+
+      <form id="growthForm">
+        <div class="kid-selector">
+          <div>
+            <input type="radio" name="gKid" id="gKidBao" value="bao" class="kid-radio" checked />
+            <label for="gKidBao" class="kid-label">👦 Bé Bảo</label>
+          </div>
+          <div>
+            <input type="radio" name="gKid" id="gKidBoi" value="boi" class="kid-radio" />
+            <label for="gKidBoi" class="kid-label">👧 Bé Bối</label>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="weightInput">Cân nặng (kg)</label>
+            <input type="number" id="weightInput" min="0.5" max="100" step="0.05" placeholder="VD: 6.45" />
+          </div>
+          <div class="field">
+            <label for="heightInput">Chiều cao (cm)</label>
+            <input type="number" id="heightInput" min="20" max="200" step="0.5" placeholder="VD: 65.5" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="growthDateInput">Ngày đo (lần đầu là ngày sinh)</label>
+            <input type="date" id="growthDateInput" required />
+          </div>
+          <div class="field">
+            <label for="growthNoteInput">Ghi chú (không bắt buộc)</label>
+            <input type="text" id="growthNoteInput" placeholder="VD: Lúc sinh, khám định kỳ..." />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="growthSubmitBtn">Lưu chiều cao / cân nặng</button>
+        <div class="status-msg" id="growthStatusMsg"></div>
+      </form>
+
+      <div style="margin-top:14px;">
+        <div class="filter-row">
+          <button type="button" class="filter-btn active" data-gfilter="all">Tất cả</button>
+          <button type="button" class="filter-btn" data-gfilter="bao">👦 Bé Bảo</button>
+          <button type="button" class="filter-btn" data-gfilter="boi">👧 Bé Bối</button>
+        </div>
+        <div class="log-list" id="growthList">
+          <div class="empty">Đang tải lịch sử cân nặng, chiều cao...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allRecords = [];
+    let allGrowth = [];
+    let currentFilter = 'all';
+    let currentGrowthFilter = 'all';
+
+    const viewDateInput = document.getElementById('viewDateInput');
+    const growthDateInput = document.getElementById('growthDateInput');
+    const hourSelect = document.getElementById('hourSelect');
+    const minuteSelect = document.getElementById('minuteSelect');
+    const amountInput = document.getElementById('amountInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const statusMsg = document.getElementById('statusMsg');
+    const growthStatusMsg = document.getElementById('growthStatusMsg');
+
+    for (let h = 0; h < 24; h++) {
+      const val = String(h).padStart(2, '0');
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${val} giờ`;
+      hourSelect.appendChild(opt);
+    }
+
+    for (let m = 0; m < 60; m++) {
+      const val = String(m).padStart(2, '0');
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${val} phút`;
+      minuteSelect.appendChild(opt);
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function setNowTime() {
+      const d = new Date();
+      hourSelect.value = String(d.getHours()).padStart(2, '0');
+      minuteSelect.value = String(d.getMinutes()).padStart(2, '0');
+    }
+
+    viewDateInput.value = getTodayStr();
+    growthDateInput.value = getTodayStr();
+    setNowTime();
+
+    const savedPwd = localStorage.getItem('baoboi_milk_pwd');
+    if (savedPwd) passwordInput.value = savedPwd;
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        amountInput.value = btn.dataset.ml;
+      });
+    });
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderLogs();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn[data-gfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-gfilter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGrowthFilter = btn.dataset.gfilter;
+        renderGrowth();
+      });
+    });
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      const cur = new Date(viewDateInput.value + 'T00:00:00');
+      cur.setDate(cur.getDate() - 1);
+      const y = cur.getFullYear();
+      const m = String(cur.getMonth() + 1).padStart(2, '0');
+      const d = String(cur.getDate()).padStart(2, '0');
+      viewDateInput.value = `${y}-${m}-${d}`;
+      renderAll();
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      viewDateInput.value = getTodayStr();
+      setNowTime();
+      renderAll();
+    });
+
+    viewDateInput.addEventListener('change', renderAll);
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      loadRecords();
+      loadGrowth();
+    });
+
+    function calcElapsedText(dateStr, timeStr) {
+      const target = new Date(`${dateStr}T${timeStr}:00`);
+      const diffMs = Date.now() - target.getTime();
+      if (isNaN(diffMs) || diffMs < 0) return `Lúc ${timeStr}`;
+      const mins = Math.floor(diffMs / 60000);
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h === 0) return `Cữ gần nhất: ${timeStr} (${m} phút trước)`;
+      return `Cữ gần nhất: ${timeStr} (${h}g ${m}p trước)`;
+    }
+
+    function updateKidSummary(kidKey, recordsOfDay) {
+      const list = recordsOfDay.filter((r) => r.kid === kidKey);
+      const total = list.reduce((sum, r) => sum + r.amount, 0);
+      const bm = list.filter((r) => r.milkType === 'Sữa mẹ').reduce((s, r) => s + r.amount, 0);
+      const fm = total - bm;
+
+      document.getElementById(`${kidKey}Count`).textContent = `${list.length} cữ`;
+      document.getElementById(`${kidKey}Total`).textContent = `${total} ml`;
+      document.getElementById(`${kidKey}Breakdown`).textContent = `Sữa mẹ: ${bm} • Công thức: ${fm}`;
+
+      const lastEl = document.getElementById(`${kidKey}Last`);
+      if (list.length === 0) {
+        lastEl.textContent = 'Chưa có cữ nào';
+      } else {
+        const latest = list[0];
+        lastEl.textContent = calcElapsedText(latest.date, latest.time);
+      }
+    }
+
+    function renderLogs() {
+      const selectedDate = viewDateInput.value;
+      const listEl = document.getElementById('logList');
+      let dayRecords = allRecords.filter((r) => r.date === selectedDate);
+      if (currentFilter !== 'all') {
+        dayRecords = dayRecords.filter((r) => r.kid === currentFilter);
+      }
+
+      if (!dayRecords.length) {
+        listEl.innerHTML = '<div class="empty">Chưa có cữ sữa nào được ghi trong ngày này.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      dayRecords.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+
+        const isBao = item.kid === 'bao';
+        div.innerHTML = `
+          <div class="log-left">
+            <div class="log-top">
+              <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
+              <span class="log-ml">${item.amount} ml</span>
+              <span class="log-time">• ${item.time}</span>
+            </div>
+            <div class="log-meta">${item.milkType}${item.note ? ' — ' + item.note : ''}</div>
+          </div>
+          <button type="button" class="del-btn">Xóa</button>
+        `;
+
+        div.querySelector('.del-btn').addEventListener('click', () => deleteRecord(item.id));
+        listEl.appendChild(div);
+      });
+    }
+
+    function formatGrowthText(item) {
+      const parts = [];
+      if (item.weightKg) parts.push(`⚖️ ${item.weightKg} kg`);
+      if (item.heightCm) parts.push(`📏 ${item.heightCm} cm`);
+      return parts.join(' • ') || 'Chưa có số đo';
+    }
+
+    function formatSigned(val, unit, decimals = 2) {
+      const num = Number(val);
+      const sign = num > 0 ? '+' : '';
+      return `${sign}${num.toFixed(decimals)} ${unit}`;
+    }
+
+    function diffDaysBetween(fromDateStr, toDateStr) {
+      const d1 = new Date(`${fromDateStr}T00:00:00`);
+      const d2 = new Date(`${toDateStr}T00:00:00`);
+      return Math.max(1, Math.round((d2 - d1) / 86400000));
+    }
+
+    function calcBabyAge(birthDateStr, targetDateStr = getTodayStr()) {
+      if (!birthDateStr) return null;
+      const birth = new Date(`${birthDateStr}T00:00:00`);
+      const target = new Date(`${targetDateStr}T00:00:00`);
+      if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
+
+      const diffDays = Math.max(0, Math.floor((target - birth) / 86400000));
+      const totalWeeks = Math.floor(diffDays / 7);
+      const remDays = diffDays % 7;
+
+      let years = target.getFullYear() - birth.getFullYear();
+      let months = target.getMonth() - birth.getMonth();
+      let days = target.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const ageParts = [];
+      if (years > 0) ageParts.push(`${years} tuổi`);
+      if (months > 0) ageParts.push(`${months} tháng`);
+      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ngày`);
+
+      return {
+        birthDate: birthDateStr,
+        totalDays: diffDays,
+        totalWeeks,
+        remDays,
+        weeksText: remDays > 0 ? `${totalWeeks} tuần ${remDays} ngày` : `${totalWeeks} tuần`,
+        ageText: ageParts.join(' ')
+      };
+    }
+
+    function formatMetricRates(diffVal, days, unit, decimals, includeMonth = true) {
+      const perDay = diffVal / days;
+      const perWeek = perDay * 7;
+      const perMonth = perDay * 30.44;
+      const parts = [
+        `${formatSigned(perDay, unit + '/ngày', decimals + 1)}`,
+        `${formatSigned(perWeek, unit + '/tuần', decimals)}`
+      ];
+      if (includeMonth) {
+        parts.push(`${formatSigned(perMonth, unit + '/tháng', decimals)}`);
+      }
+      return `<b>${formatSigned(diffVal, unit, decimals)}</b> (${parts.join(' • ')})`;
+    }
+
+    function calcGrowthStats(kidRecordsDesc) {
+      if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
+        return {
+          latestText: 'Chưa có số đo',
+          dateText: '',
+          ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi',
+          fromBirthHtml: '<div class="growth-block-title">1. Từ lúc sinh:</div>Chưa có dữ liệu',
+          fromPrevHtml: '<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>Chưa có dữ liệu'
+        };
+      }
+
+      const sortedAsc = [...kidRecordsDesc].sort((a, b) => a.date.localeCompare(b.date));
+      const birthRec = sortedAsc[0];
+      const latest = kidRecordsDesc[0];
+      const ageInfo = calcBabyAge(birthRec.date, getTodayStr());
+
+      const ageHtml = ageInfo
+        ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDate}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
+        : '';
+
+      const latestText = formatGrowthText(latest);
+      const dateText = `Đo mới nhất: ${latest.date}`;
+
+      // 1. Từ lúc sinh: giữ đủ ngày, tuần, tháng
+      const firstWeightRec = sortedAsc.find((r) => r.weightKg && r.weightKg > 0);
+      const firstHeightRec = sortedAsc.find((r) => r.heightCm && r.heightCm > 0);
+      const birthLines = [];
+
+      if (latest.weightKg && firstWeightRec) {
+        const diffW = latest.weightKg - firstWeightRec.weightKg;
+        const daysW = diffDaysBetween(firstWeightRec.date, latest.date);
+        birthLines.push(`⚖️ Cân nặng (${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, true)}`);
+      }
+      if (latest.heightCm && firstHeightRec) {
+        const diffH = latest.heightCm - firstHeightRec.heightCm;
+        const daysH = diffDaysBetween(firstHeightRec.date, latest.date);
+        birthLines.push(`📏 Chiều cao (${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, true)}`);
+      }
+
+      const fromBirthHtml =
+        `<div class="growth-block-title">1. Từ lúc sinh (${birthRec.date} → ${latest.date}):</div>` +
+        (birthLines.length ? birthLines.join('<br>') : 'Chưa có đủ số đo để tính');
+
+      // 2. Từ lần nhập gần nhất: bỏ tính theo tháng, chỉ giữ ngày & tuần
+      const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && r.weightKg > 0);
+      const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && r.heightCm > 0);
+      const prevLines = [];
+
+      if (latest.weightKg && prevWeightRec) {
+        const diffW = latest.weightKg - prevWeightRec.weightKg;
+        const daysW = diffDaysBetween(prevWeightRec.date, latest.date);
+        prevLines.push(`⚖️ Cân nặng (${prevWeightRec.date}, ${daysW} ngày): ${formatMetricRates(diffW, daysW, 'kg', 2, false)}`);
+      }
+      if (latest.heightCm && prevHeightRec) {
+        const diffH = latest.heightCm - prevHeightRec.heightCm;
+        const daysH = diffDaysBetween(prevHeightRec.date, latest.date);
+        prevLines.push(`📏 Chiều cao (${prevHeightRec.date}, ${daysH} ngày): ${formatMetricRates(diffH, daysH, 'cm', 1, false)}`);
+      }
+
+      const fromPrevHtml =
+        `<div class="growth-block-title">2. Từ lần nhập gần nhất:</div>` +
+        (prevLines.length ? prevLines.join('<br>') : 'Cần ít nhất 2 lần đo để tính từ lần trước');
+
+      return {
+        latestText,
+        dateText,
+        ageHtml,
+        fromBirthHtml,
+        fromPrevHtml
+      };
+    }
+
+    function renderGrowth() {
+      const baoList = allGrowth.filter((g) => g.kid === 'bao');
+      const boiList = allGrowth.filter((g) => g.kid === 'boi');
+
+      const baoStats = calcGrowthStats(baoList);
+      document.getElementById('baoGrowthLatest').textContent = baoStats.latestText;
+      document.getElementById('baoGrowthDate').textContent = baoStats.dateText;
+      document.getElementById('baoGrowthAge').innerHTML = baoStats.ageHtml;
+      document.getElementById('baoFromBirth').innerHTML = baoStats.fromBirthHtml;
+      document.getElementById('baoFromPrev').innerHTML = baoStats.fromPrevHtml;
+
+      const boiStats = calcGrowthStats(boiList);
+      document.getElementById('boiGrowthLatest').textContent = boiStats.latestText;
+      document.getElementById('boiGrowthDate').textContent = boiStats.dateText;
+      document.getElementById('boiGrowthAge').innerHTML = boiStats.ageHtml;
+      document.getElementById('boiFromBirth').innerHTML = boiStats.fromBirthHtml;
+      document.getElementById('boiFromPrev').innerHTML = boiStats.fromPrevHtml;
+
+      const listEl = document.getElementById('growthList');
+      let list = [...allGrowth];
+      if (currentGrowthFilter !== 'all') {
+        list = list.filter((g) => g.kid === currentGrowthFilter);
+      }
+
+      if (!list.length) {
+        listEl.innerHTML = '<div class="empty">Chưa có lần đo chiều cao / cân nặng nào.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      list.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'log-item';
+        const isBao = item.kid === 'bao';
+
+        div.innerHTML = `
+          <div class="log-left">
+            <div class="log-top">
+              <span class="badge ${isBao ? 'bao' : 'boi'}">${isBao ? '👦 Bé Bảo' : '👧 Bé Bối'}</span>
+              <span class="log-ml">${formatGrowthText(item)}</span>
+              <span class="log-time">• ${item.date}</span>
+            </div>
+            ${item.note ? `<div class="log-meta">${item.note}</div>` : ''}
+          </div>
+          <button type="button" class="del-btn">Xóa</button>
+        `;
+
+        div.querySelector('.del-btn').addEventListener('click', () => deleteGrowth(item.id));
+        listEl.appendChild(div);
+      });
+    }
+
+    function renderAll() {
+      const selectedDate = viewDateInput.value;
+      const dayRecords = allRecords.filter((r) => r.date === selectedDate);
+      updateKidSummary('bao', dayRecords);
+      updateKidSummary('boi', dayRecords);
+      renderLogs();
+    }
+
+    async function loadRecords() {
+      try {
+        const res = await fetch('/api/milk');
+        if (!res.ok) throw new Error();
+        allRecords = await res.json();
+        renderAll();
+      } catch (err) {
+        document.getElementById('logList').innerHTML = '<div class="empty">Không tải được dữ liệu, bấm Làm mới để thử lại.</div>';
+      }
+    }
+
+    async function loadGrowth() {
+      try {
+        const res = await fetch('/api/growth');
+        if (!res.ok) throw new Error();
+        allGrowth = await res.json();
+        renderGrowth();
+      } catch (err) {
+        document.getElementById('growthList').innerHTML = '<div class="empty">Không tải được lịch sử chiều cao, cân nặng.</div>';
+      }
+    }
+
+    document.getElementById('milkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const kid = document.querySelector('input[name="kid"]:checked').value;
+      const amount = Number(amountInput.value);
+      const time = `${hourSelect.value}:${minuteSelect.value}`;
+      const milkType = document.getElementById('typeInput').value;
+      const note = document.getElementById('noteInput').value;
+      const password = passwordInput.value;
+      const date = viewDateInput.value || getTodayStr();
+
+      submitBtn.disabled = true;
+      statusMsg.style.color = '#6b7280';
+      statusMsg.textContent = '⏳ Đang lưu cữ sữa...';
+
+      try {
+        const res = await fetch('/api/milk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kid, amount, milkType, date, time, note, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusMsg.style.color = '#e11d48';
+          statusMsg.textContent = '❌ ' + (data.error || 'Lưu thất bại');
+          return;
+        }
+
+        localStorage.setItem('baoboi_milk_pwd', password);
+        statusMsg.style.color = '#059669';
+        statusMsg.textContent = `✅ Đã lưu ${amount}ml lúc ${time} cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
+        document.getElementById('noteInput').value = '';
+        setNowTime();
+        await loadRecords();
+      } catch (err) {
+        statusMsg.style.color = '#e11d48';
+        statusMsg.textContent = '❌ Lỗi kết nối mạng';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('growthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const gBtn = document.getElementById('growthSubmitBtn');
+      const kid = document.querySelector('input[name="gKid"]:checked').value;
+      const weightKg = document.getElementById('weightInput').value;
+      const heightCm = document.getElementById('heightInput').value;
+      const date = growthDateInput.value;
+      const note = document.getElementById('growthNoteInput').value;
+      const password = passwordInput.value;
+
+      if (!password) {
+        growthStatusMsg.style.color = '#e11d48';
+        growthStatusMsg.textContent = '❌ Vui lòng nhập mật khẩu lưu ở ô phía trên trước.';
+        return;
+      }
+
+      gBtn.disabled = true;
+      growthStatusMsg.style.color = '#6b7280';
+      growthStatusMsg.textContent = '⏳ Đang lưu chiều cao / cân nặng...';
+
+      try {
+        const res = await fetch('/api/growth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kid, date, weightKg, heightCm, note, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          growthStatusMsg.style.color = '#e11d48';
+          growthStatusMsg.textContent = '❌ ' + (data.error || 'Lưu thất bại');
+          return;
+        }
+
+        localStorage.setItem('baoboi_milk_pwd', password);
+        growthStatusMsg.style.color = '#059669';
+        growthStatusMsg.textContent = `✅ Đã lưu chỉ số cho ${kid === 'bao' ? 'Bé Bảo' : 'Bé Bối'}!`;
+        document.getElementById('weightInput').value = '';
+        document.getElementById('heightInput').value = '';
+        document.getElementById('growthNoteInput').value = '';
+        await loadGrowth();
+      } catch (err) {
+        growthStatusMsg.style.color = '#e11d48';
+        growthStatusMsg.textContent = '❌ Lỗi kết nối mạng';
+      } finally {
+        gBtn.disabled = false;
+      }
+    });
+
+    async function deleteRecord(id) {
+      let pwd = passwordInput.value || localStorage.getItem('baoboi_milk_pwd');
+      if (!pwd) {
+        pwd = prompt('Nhập mật khẩu để xóa cữ này:');
+      } else if (!confirm('Bạn có chắc muốn xóa cữ sữa này không?')) {
+        return;
+      }
+      if (!pwd) return;
+
+      try {
+        const res = await fetch('/api/milk', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, password: pwd })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Xóa không thành công');
+          return;
+        }
+        await loadRecords();
+      } catch (err) {
+        alert('Có lỗi kết nối khi xóa');
+      }
+    }
+
+    async function deleteGrowth(id) {
+      let pwd = passwordInput.value || localStorage.getItem('baoboi_milk_pwd');
+      if (!pwd) {
+        pwd = prompt('Nhập mật khẩu để xóa lần đo này:');
+      } else if (!confirm('Bạn có chắc muốn xóa lần đo này không?')) {
+        return;
+      }
+      if (!pwd) return;
+
+      try {
+        const res = await fetch('/api/growth', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, password: pwd })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Xóa không thành công');
+          return;
+        }
+        await loadGrowth();
+      } catch (err) {
+        alert('Có lỗi kết nối khi xóa');
+      }
+    }
+
+    loadRecords();
+    loadGrowth();
+  </script>
+</body>
+</html>
