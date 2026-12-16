@@ -419,6 +419,16 @@
       margin-top: 2px;
     }
 
+    .growth-age {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
     .growth-pace {
       margin-top: 8px;
       padding-top: 8px;
@@ -546,19 +556,21 @@
 
     <!-- MỤC THEO DÕI CHIỀU CAO & CÂN NẶNG Ở DƯỚI CÙNG -->
     <div class="card" id="growthSection">
-      <h2 class="form-title">📏 Chiều cao & Cân nặng của hai bé</h2>
+      <h2 class="form-title">📏 Chiều cao, Cân nặng & Tuổi của hai bé</h2>
 
       <div class="growth-latest-grid">
         <div class="growth-box bao">
           <div style="font-weight:700; color:#1d4ed8;">👦 Bé Bảo (mới nhất)</div>
           <div class="growth-stat" id="baoGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="baoGrowthDate"></div>
+          <div class="growth-age" id="baoGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
           <div class="growth-pace" id="baoGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
         </div>
         <div class="growth-box boi">
           <div style="font-weight:700; color:#be185d;">👧 Bé Bối (mới nhất)</div>
           <div class="growth-stat" id="boiGrowthLatest">Chưa có số đo</div>
           <div class="growth-date" id="boiGrowthDate"></div>
+          <div class="growth-age" id="boiGrowthAge">Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi</div>
           <div class="growth-pace" id="boiGrowthPace">Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng</div>
         </div>
       </div>
@@ -588,12 +600,12 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="growthDateInput">Ngày đo</label>
+            <label for="growthDateInput">Ngày đo (lần đầu là ngày sinh)</label>
             <input type="date" id="growthDateInput" required />
           </div>
           <div class="field">
             <label for="growthNoteInput">Ghi chú (không bắt buộc)</label>
-            <input type="text" id="growthNoteInput" placeholder="VD: Khám định kỳ..." />
+            <input type="text" id="growthNoteInput" placeholder="VD: Lúc sinh, khám định kỳ..." />
           </div>
         </div>
 
@@ -793,31 +805,81 @@
       return `${sign}${num.toFixed(decimals)} ${unit}`;
     }
 
+    // Hàm tính ngày, tuần và tuổi của bé từ ngày nhập đầu tiên (ngày sinh)
+    function calcBabyAge(birthDateStr, targetDateStr = getTodayStr()) {
+      if (!birthDateStr) return null;
+      const birth = new Date(`${birthDateStr}T00:00:00`);
+      const target = new Date(`${targetDateStr}T00:00:00`);
+      if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null;
+
+      const diffDays = Math.max(0, Math.floor((target - birth) / 86400000));
+      const totalWeeks = Math.floor(diffDays / 7);
+      const remDays = diffDays % 7;
+
+      let years = target.getFullYear() - birth.getFullYear();
+      let months = target.getMonth() - birth.getMonth();
+      let days = target.getDate() - birth.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(target.getFullYear(), target.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const ageParts = [];
+      if (years > 0) ageParts.push(`${years} tuổi`);
+      if (months > 0) ageParts.push(`${months} tháng`);
+      if (days > 0 || ageParts.length === 0) ageParts.push(`${days} ngày`);
+
+      return {
+        birthDate: birthDateStr,
+        totalDays: diffDays,
+        totalWeeks,
+        remDays,
+        weeksText: remDays > 0 ? `${totalWeeks} tuần ${remDays} ngày` : `${totalWeeks} tuần`,
+        ageText: ageParts.join(' ')
+      };
+    }
+
     // Hàm tính mức tăng từ lần nhập trước đó đến lần mới nhất, kèm tăng/tuần, tăng/tháng và tổng tăng
     function calcGrowthStats(kidRecordsDesc) {
       if (!kidRecordsDesc || kidRecordsDesc.length === 0) {
         return {
           latestText: 'Chưa có số đo',
           dateText: '',
-          paceHtml: 'Cần nhập số đo để theo dõi tăng trưởng'
+          ageHtml: 'Nhập lần đo đầu tiên (ngày sinh) để tính ngày, tuần & tuổi',
+          paceHtml: 'Cần ít nhất 2 lần đo để tính tốc độ tăng/tuần & tháng'
         };
       }
 
+      // Ngày nhập đầu tiên là ngày sinh của bé
+      const sortedAsc = [...kidRecordsDesc].sort((a, b) => a.date.localeCompare(b.date));
+      const birthDate = sortedAsc[0].date;
+      const ageInfo = calcBabyAge(birthDate, getTodayStr());
+      const ageHtml = ageInfo
+        ? `🎂 Sinh/đo đầu: <b>${ageInfo.birthDate}</b><br>📅 Tuổi: <b>${ageInfo.ageText}</b> • <b>${ageInfo.totalDays} ngày</b> • <b>${ageInfo.weeksText}</b>`
+        : '';
+
       const latest = kidRecordsDesc[0];
       const latestText = formatGrowthText(latest);
-      const dateText = `Đo ngày: ${latest.date}`;
+      const dateText = `Đo mới nhất: ${latest.date}`;
 
       if (kidRecordsDesc.length < 2) {
         return {
           latestText,
           dateText,
+          ageHtml,
           paceHtml: 'Đã có 1 lần đo — nhập thêm lần đo tiếp theo để tính mức tăng từ lần trước, mỗi tuần & mỗi tháng.'
         };
       }
 
       const prevWeightRec = kidRecordsDesc.slice(1).find((r) => r.weightKg && r.weightKg > 0);
       const prevHeightRec = kidRecordsDesc.slice(1).find((r) => r.heightCm && r.heightCm > 0);
-      const firstRec = kidRecordsDesc[kidRecordsDesc.length - 1];
+      const firstRec = sortedAsc[0];
 
       const lines = [];
 
@@ -846,6 +908,7 @@
       return {
         latestText,
         dateText,
+        ageHtml,
         paceHtml: lines.length ? lines.join('<br>') : 'Chưa đủ dữ liệu để tính chênh lệch.'
       };
     }
@@ -857,11 +920,13 @@
       const baoStats = calcGrowthStats(baoList);
       document.getElementById('baoGrowthLatest').textContent = baoStats.latestText;
       document.getElementById('baoGrowthDate').textContent = baoStats.dateText;
+      document.getElementById('baoGrowthAge').innerHTML = baoStats.ageHtml;
       document.getElementById('baoGrowthPace').innerHTML = baoStats.paceHtml;
 
       const boiStats = calcGrowthStats(boiList);
       document.getElementById('boiGrowthLatest').textContent = boiStats.latestText;
       document.getElementById('boiGrowthDate').textContent = boiStats.dateText;
+      document.getElementById('boiGrowthAge').innerHTML = boiStats.ageHtml;
       document.getElementById('boiGrowthPace').innerHTML = boiStats.paceHtml;
 
       const listEl = document.getElementById('growthList');
