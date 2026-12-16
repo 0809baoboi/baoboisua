@@ -1,0 +1,12 @@
+{
+  "name": "baoboi-milk-tracker",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "express": "^4.21.1"
+  }
+}
